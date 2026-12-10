@@ -16,13 +16,43 @@ const PORT = Number(process.env.PORT) || 3000;
 const MAX_DAYS_AHEAD = 366;
 const NAME_MAX = 60;
 
-const store = process.env.DATABASE_URL ? createPgStore(process.env.DATABASE_URL) : createMemoryStore();
+const DATABASE_URL = (process.env.DATABASE_URL || '').trim();
+const onRailway = Boolean(process.env.RAILWAY_ENVIRONMENT_NAME || process.env.RAILWAY_PROJECT_ID);
+
+// On Railway an in-memory store would silently lose every booking at each redeploy,
+// so refuse to start until DATABASE_URL is set (override with ALLOW_MEMORY_STORE=1).
+if (!DATABASE_URL && onRailway && process.env.ALLOW_MEMORY_STORE !== '1') {
+  console.error(
+    'DATABASE_URL is not set. Add your Neon connection string as the DATABASE_URL variable ' +
+      'in Railway (service > Variables); Railway redeploys automatically.',
+  );
+  process.exit(1);
+}
+
+let store;
+try {
+  store = DATABASE_URL ? createPgStore(DATABASE_URL) : createMemoryStore();
+} catch (err) {
+  console.error(err.message);
+  process.exit(1);
+}
 
 const app = express();
 app.use(express.json({ limit: '20kb' }));
 
 const cleanName = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : '');
 const bad = (message) => new BookingError(400, message);
+
+// Health check for Railway: 200 only when the database answers.
+app.get('/healthz', async (_req, res) => {
+  try {
+    await store.ping();
+    res.json({ ok: true, storage: store.kind, today: todayIso() });
+  } catch (err) {
+    res.status(503).json({ ok: false, storage: store.kind, error: 'Database unreachable.' });
+    console.error('Health check failed:', err.message);
+  }
+});
 
 app.get('/api/config', (_req, res) => {
   res.json({ spaces: SPACES, today: todayIso(), storage: store.kind });
@@ -103,10 +133,30 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Something went wrong on the server. Try again in a moment.' });
 });
 
-await store.init();
-app.listen(PORT, () => {
-  console.log(`Seater running on http://localhost:${PORT} (storage: ${store.kind})`);
+try {
+  await store.init();
+} catch (err) {
+  console.error(`Could not connect to the database: ${err.message}`);
+  console.error('Check that DATABASE_URL is the full connection string from Neon (Connect panel) and the Neon project is active.');
+  process.exit(1);
+}
+
+const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const server = app.listen(PORT, () => {
+  console.log(`Seater running on port ${PORT} (storage: ${store.kind}, time zone: ${tz}, today: ${todayIso()})`);
   if (store.kind === 'memory') {
     console.log('No DATABASE_URL set: bookings are kept in memory and lost on restart.');
   }
+  if (!process.env.TZ) {
+    console.log('TZ is not set: "today" follows the server clock. Set TZ (e.g. Europe/Zagreb) to your office time zone.');
+  }
 });
+
+// Railway sends SIGTERM before replacing the container: finish requests, then close the pool.
+function shutdown(signal) {
+  console.log(`${signal} received, shutting down.`);
+  server.close(() => store.close().finally(() => process.exit(0)));
+  setTimeout(() => process.exit(0), 10000).unref();
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

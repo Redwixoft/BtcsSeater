@@ -60,6 +60,8 @@ export function createMemoryStore() {
   return {
     kind: 'memory',
     async init() {},
+    async ping() {},
+    async close() {},
     async list(from, to) {
       return rows.filter((r) => r.day >= from && r.day <= to).sort((a, b) => a.id - b.id);
     },
@@ -83,10 +85,37 @@ export function createMemoryStore() {
 }
 
 /* Postgres store (Neon). */
+
+// Use TLS unless the string says sslmode=disable or points at a local database,
+// so a Neon string works even if "?sslmode=require" was left off when pasting it.
+function sslFor(connectionString) {
+  let url;
+  try {
+    url = new URL(connectionString);
+  } catch {
+    throw new Error('DATABASE_URL is not a valid connection string. It should start with postgresql://');
+  }
+  if (!/^postgres(ql)?:$/.test(url.protocol)) {
+    throw new Error('DATABASE_URL must start with postgresql:// or postgres://');
+  }
+  const mode = url.searchParams.get('sslmode');
+  const local = ['localhost', '127.0.0.1', '::1', '[::1]'].includes(url.hostname);
+  if (mode === 'disable' || (local && !mode)) return false;
+  return true;
+}
 export function createPgStore(connectionString) {
   // Return DATE columns as plain YYYY-MM-DD strings, never shifted by time zone.
   pg.types.setTypeParser(1082, (v) => v);
-  const pool = new pg.Pool({ connectionString, max: 5 });
+  const pool = new pg.Pool({
+    connectionString,
+    ssl: sslFor(connectionString),
+    max: 5,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 15000, // Neon may take a few seconds to wake a suspended compute
+  });
+  // Hosted Postgres drops idle connections now and then. Without this handler that error
+  // would crash the whole server; the pool simply opens a new connection next time.
+  pool.on('error', (err) => console.error('Database connection dropped (will reconnect):', err.message));
 
   const map = (r) => ({
     id: Number(r.id),
@@ -100,6 +129,12 @@ export function createPgStore(connectionString) {
 
   return {
     kind: 'postgres',
+    async ping() {
+      await pool.query('SELECT 1');
+    },
+    async close() {
+      await pool.end();
+    },
     async init() {
       await pool.query(`
         CREATE TABLE IF NOT EXISTS reservations (

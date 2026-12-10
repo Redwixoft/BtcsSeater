@@ -45,7 +45,7 @@ const state = {
   range: null,
   rowsKey: '',
   fresh: new Set(),
-  guest: { space: 'contractors', qty: 1, names: [''] },
+  guest: { space: 'moca', qty: 1, names: [''] },
   busy: false,
 };
 
@@ -198,7 +198,7 @@ function countsHtml(dayIso) {
 }
 
 // Stubs per row on phones, chosen so no row ends with a lone stub (9 = 3x3, 11 = 4+4+3, 8 = 4x2).
-const PHONE_COLS = { contractors: 3, moca: 4, parking: 4 };
+const PHONE_COLS = { moca: 4, contractors: 3, parking: 4 };
 function rowCls(i, s) {
   const c = PHONE_COLS[s.id] || 4;
   let cls = "";
@@ -262,7 +262,7 @@ function renderDay() {
       <div class="roll" style="--n:${s.capacity};--mc:${PHONE_COLS[s.id] || 4}">${taken}${free}</div></section>`;
   }).join('');
 
-  // Your tickets for this day (own places and guests you booked).
+  // Your bookings for this day (own places and guests you booked).
   const mine = dayRows(dayIso).filter(isMine).sort((a, b) => (a.isGuest - b.isGuest) || a.id - b.id);
   const mineHtml = mine.length
     ? `<ul class="mine-list">${mine.map((r) => {
@@ -271,13 +271,13 @@ function renderDay() {
       return `<li><span class="mini-stub sw-${s.id}" aria-hidden="true"></span><span class="what">${esc(s.name)}<small>${what}</small></span>
         ${past ? '' : `<button type="button" class="cancel" data-act="cancel" data-id="${r.id}" data-key="cancel-${r.id}" aria-label="Cancel ${esc(s.name)}, ${r.isGuest ? 'guest ' + esc(r.guestName || '') : 'your ' + s.unit}">Cancel</button>`}</li>`;
     }).join('')}</ul>`
-    : `<p class="empty">${past ? 'You had no tickets this day.' : 'No tickets yet. Take a place in a room, a parking space, or both.'}</p>`;
+    : `<p class="empty">${past ? 'You had no bookings this day.' : 'No bookings yet. Take a place in a room, a parking space, or both.'}</p>`;
 
   return `<div class="daytabs" role="group" aria-label="Days of this week">${tabs}</div>
     <div class="sheet day-sheet">
       <div>${past ? '<p class="notice">This day has passed. Bookings are shown for reference.</p>' : ''}${strips}</div>
       <aside class="side" aria-label="Your bookings">
-        <div><h3>Your tickets · ${shortDay(d)}</h3>${mineHtml}</div>
+        <div><h3>Your bookings · ${shortDay(d)}</h3>${mineHtml}</div>
         ${past ? '' : guestFormHtml(dayIso)}
       </aside>
     </div>`;
@@ -298,10 +298,10 @@ function guestFormHtml(dayIso) {
   const none = max === 0;
   const opts = state.spaces.map((sp) => `<option value="${sp.id}" ${sp.id === g.space ? 'selected' : ''} ${lefts[sp.id] === 0 ? 'disabled' : ''}>${esc(sp.short)} · ${lefts[sp.id] === 0 ? 'full' : `${lefts[sp.id]} left`}</option>`).join('');
   const names = g.names.map((n, i) => `<input class="input" data-act="gname" data-i="${i}" data-key="gname-${i}" maxlength="60" value="${esc(n)}" placeholder="Guest ${i + 1} name (optional)" aria-label="Guest ${i + 1} name, optional">`).join('');
-  const plural = g.qty === 1 ? 'ticket' : 'tickets';
+  const plural = g.qty === 1 ? s.unit : `${s.unit}s`;
   return `<form class="guests" data-act="guests" novalidate>
     <h3>Book for others</h3>
-    <p>Colleagues from another branch? Reserve extra ${s.unit}s. Names are optional; the tickets show they were booked by you.</p>
+    <p>Colleagues from another branch? Reserve extra ${s.unit}s. Names are optional; each booking shows it was made by you.</p>
     <div class="row2">
       <div><label for="g-space">Where</label><select id="g-space" class="input" data-act="gspace" data-key="gspace">${opts}</select></div>
       <div><span class="qty-label" id="g-qty-l">How many</span>
@@ -312,7 +312,7 @@ function guestFormHtml(dayIso) {
         </div></div>
     </div>
     ${none ? '<p class="hint">Everything is full this day.</p>' : `<fieldset><legend>Names</legend><div class="guest-names">${names}</div></fieldset>`}
-    <button class="btn btn-ticket" type="submit" data-key="gsubmit" ${none || state.busy ? 'disabled' : ''}>Tear off ${none ? 0 : g.qty} ${plural}</button>
+    <button class="btn btn-ticket" type="submit" data-key="gsubmit" ${none || state.busy ? 'disabled' : ''}>Book ${none ? 0 : g.qty} ${plural}</button>
   </form>`;
 }
 
@@ -329,7 +329,7 @@ function daySummary(dayIso) {
 
 function renderWeek() {
   const mon = mondayOf(state.date);
-  const head = `<div class="sheet-head"><h1>Week ${isoWeek(mon)}</h1><p>Places left each day. Open a ticket to book or see who is in.</p>
+  const head = `<div class="sheet-head"><h1>Week ${isoWeek(mon)}</h1><p>Places left each day. Open a day to book or see who is in.</p>
     <div class="legend"><span><i class="swatch" style="background:var(--taken-notch)"></i>Taken</span><span><i class="swatch" style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--line-strong)"></i>Free</span><span><span class="you-tag">You</span>Your booking</span></div></div>`;
 
   let cells = `<div class="wk-corner" style="grid-row:1;grid-column:1"></div>`;
@@ -412,7 +412,7 @@ function renderMonth() {
   foot.push('<span class="end">Open any day to book</span>');
 
   return `<div class="sheet"><div class="sheet-head"><h1>${fmt(d, { month: 'long', year: 'numeric' })}</h1>
-    <div class="legend"><span><i class="swatch sw-contractors"></i>Contractors</span><span><i class="swatch sw-moca"></i>Moca</span><span><i class="swatch sw-parking"></i>Parking</span>
+    <div class="legend"><span><i class="swatch sw-moca"></i>Moca</span><span><i class="swatch sw-contractors"></i>Contractors</span><span><i class="swatch sw-parking"></i>Parking</span>
     <span><i class="swatch" style="box-shadow:inset 0 0 0 2.5px var(--ink)"></i>You're booked</span><span>Numbers are places left</span></div></div>
     ${iso(new Date(d.getFullYear(), d.getMonth(), 1)) < state.today ? '<p class="past-note">Earlier days this month have passed.</p>' : ''}
     <div class="cal">${cells}</div><div class="cal-foot">${foot.join('')}</div></div>`;
@@ -445,7 +445,7 @@ async function cancel(id) {
     await load(true);
     render();
     const s = row && spaceById(row.space);
-    toast(row?.isGuest ? `Guest ticket cancelled in ${s.name}.` : `Cancelled your ${s?.unit || 'place'} in ${s?.name || 'that space'}.`);
+    toast(row?.isGuest ? `Guest booking cancelled in ${s.name}.` : `Cancelled your ${s?.unit || 'place'} in ${s?.name || 'that space'}.`);
   } catch (err) {
     toast(err.message, 'error');
     await load(true).then(render).catch(() => {});
@@ -459,7 +459,7 @@ function onClick(e) {
   if (act === 'day') { go('day', parse(t.dataset.day)); }
   else if (act === 'take') {
     const s = spaceById(t.dataset.space);
-    book({ day: iso(state.date), space: s.id, self: true, guests: [] }, `Ticket torn off: you have a ${s.unit} in ${s.name}.`);
+    book({ day: iso(state.date), space: s.id, self: true, guests: [] }, `Booked: you have a ${s.unit} in ${s.name}.`);
   } else if (act === 'cancel') { cancel(Number(t.dataset.id)); }
   else if (act === 'qty') { state.guest.qty += Number(t.dataset.d); render(); }
   else if (act === 'retry') { state.range = null; route(); }
@@ -479,7 +479,7 @@ async function onSubmit(e) {
   const s = spaceById(g.space);
   const ok = await book(
     { day: iso(state.date), space: g.space, self: false, guests: g.names.map((n) => n.trim()) },
-    `${g.qty} ${g.qty === 1 ? 'ticket' : 'tickets'} torn off for ${s.name}.`,
+    `Booked ${g.qty} ${g.qty === 1 ? s.unit : s.unit + 's'} in ${s.name}.`,
   );
   if (ok) { state.guest = { space: g.space, qty: 1, names: [''] }; render(); }
 }
