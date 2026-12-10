@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-11-20T14:47:28.862Z",
+        "reason": "agent: matched the period nav arrow button beside the period label, laid out side by side, not a feature-card icon tile"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-11-20T14:47:29.095Z",
+        "reason": "agent: sign-in section has gutter padding and the vertical brand stub is centred in a 120px column; verified in render"
+      }
+    ]
+  }
+}

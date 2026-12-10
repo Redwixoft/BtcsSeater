@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Seater: Terminal Signs</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd200;--k:#141414;--g:#2b2b2b;--w:#fff;--mute:#5b5b5b;--bg:#f2f2ef}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bg);font-family:'Fira Sans',sans-serif;color:var(--k);font-variant-numeric:tabular-nums}
+.top{height:64px;background:var(--k);color:var(--w);display:flex;align-items:center;padding:0 40px;gap:28px}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px}
+.logo b{background:var(--y);color:var(--k);width:30px;height:30px;display:grid;place-items:center;border-radius:4px}
+.top .me{margin-left:auto;font-weight:500}.top .me b{color:var(--y)}
+.days{display:flex;padding:0 40px;background:var(--g)}
+.d{flex:1;padding:14px 18px;color:#cfcfcf;border-right:1px solid #3d3d3d;display:flex;justify-content:space-between;align-items:center;font-weight:500}
+.d b{font-size:20px;font-weight:700;color:#fff}
+.d.on{background:var(--y);color:var(--k)}.d.on b{color:var(--k)}
+.d .mini{display:flex;gap:6px;font-weight:700;font-size:14px}
+.d .mini span{min-width:26px;text-align:center;padding:2px 4px;border-radius:3px;background:#3d3d3d;color:#fff}
+.d.on .mini span{background:var(--k);color:var(--y)}
+.d .mini .x{background:#7a2a20}
+.wrap{padding:24px 40px;display:grid;grid-template-columns:1fr 360px;gap:28px}
+.band{background:var(--y);border-radius:6px;display:grid;grid-template-columns:96px 1fr auto;align-items:center;margin-bottom:16px;min-height:150px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.pic{background:var(--k);height:100%;border-radius:6px 0 0 6px;display:grid;place-items:center}
+.pic svg{width:52px;height:52px}
+.txt{padding:18px 24px}
+.txt h2{font-size:34px;font-weight:700;letter-spacing:-.01em}
+.txt p{font-weight:500;font-size:16px;margin-top:6px}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.names span{background:rgba(0,0,0,.08);padding:4px 9px;border-radius:3px;font-size:14px;font-weight:600}
+.names .you{background:var(--k);color:var(--y)}
+.num{padding:0 28px;text-align:right;border-left:3px solid var(--k);height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;min-width:220px}
+.num b{font-size:112px;font-weight:800;line-height:.9;letter-spacing:-.03em}
+.num small{font-weight:700;font-size:15px;text-transform:none}
+.num .act{margin-top:10px;background:var(--k);color:var(--y);padding:8px 14px;border-radius:4px;font-weight:700;font-size:15px}
+.band.full{background:#e6e6e2}
+.band.full .num b{color:#7a2a20}
+.side .panel{background:var(--w);border:2px solid var(--k);border-radius:6px;padding:20px;margin-bottom:16px}
+.side h3{font-size:18px;font-weight:700;margin-bottom:12px}
+.yb{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #ddd;font-weight:600}
+.yb .tag{background:var(--k);color:var(--y);font-weight:800;padding:4px 8px;border-radius:3px;font-size:13px}
+.yb .c{margin-left:auto;font-size:13px;color:var(--mute);border:1.5px solid #bbb;border-radius:4px;padding:4px 8px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 6px}
+.f{border:2px solid #cfcfcf;border-radius:4px;padding:10px 12px;font-weight:500;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.go{margin-top:14px;background:var(--y);border:2px solid var(--k);text-align:center;font-weight:800;padding:12px;border-radius:4px}
+</style></head><body>
+<div class="top"><div class="logo"><b>→</b>Seater</div><span style="color:#cfcfcf">Week 48 · 23–27 November 2026</span><div class="me">Signed in as <b>Maja Horvat</b></div></div>
+<div class="days">
+<div class="d on"><span><b>Mon</b> 23</span><span class="mini"><span>3</span><span>3</span><span class="x">0</span></span></div>
+<div class="d"><span><b>Tue</b> 24</span><span class="mini"><span>5</span><span>6</span><span>2</span></span></div>
+<div class="d"><span><b>Wed</b> 25</span><span class="mini"><span>1</span><span class="x">0</span><span>1</span></span></div>
+<div class="d"><span><b>Thu</b> 26</span><span class="mini"><span>7</span><span>9</span><span>3</span></span></div>
+<div class="d"><span><b>Fri</b> 27</span><span class="mini"><span>9</span><span>11</span><span>5</span></span></div>
+</div>
+<div class="wrap"><div>
+<div class="band"><div class="pic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5"><rect x="6" y="20" width="36" height="6" rx="1"/><path d="M10 26v14M38 26v14M18 14h12v6H18z"/></svg></div>
+<div class="txt"><h2>Contractors room</h2><p>6 of 9 taken</p><div class="names"><span>Ana Kovač</span><span>Marko Babić</span><span>Jonas Weber</span><span>Lea Novak</span><span>Guest · by Lea</span><span>Guest · by Lea</span></div></div>
+<div class="num"><small>places left</small><b>3</b><span class="act">Take a place →</span></div></div>
+<div class="band"><div class="pic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5"><rect x="6" y="20" width="36" height="6" rx="1"/><path d="M10 26v14M38 26v14M18 14h12v6H18z"/></svg></div>
+<div class="txt"><h2>Moca room</h2><p>8 of 11 taken · you are in</p><div class="names"><span class="you">Maja Horvat (you)</span><span>Petra Jurić</span><span>Ivan Perić</span><span>Sara Lind</span><span>Tim Roth</span><span>Nina Kos</span><span>Eva Marić</span><span>Dino Pavlić</span></div></div>
+<div class="num"><small>places left</small><b>3</b><span class="act">Book 1 more →</span></div></div>
+<div class="band full"><div class="pic"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5"><path d="M14 38V10h12a8 8 0 0 1 0 16H14"/></svg></div>
+<div class="txt"><h2>Parking</h2><p>All 5 spaces taken</p><div class="names"><span class="you">Maja Horvat (you)</span><span>Marko Babić</span><span>Ivan Perić</span><span>Eva Marić</span><span>Guest · by Lea</span></div></div>
+<div class="num"><small>spaces left</small><b>0</b><small style="margin-top:10px">Full: try Tue 24</small></div></div>
+</div>
+<aside class="side">
+<div class="panel"><h3>Your Monday</h3>
+<div class="yb"><span class="tag">MOCA</span>Place in Moca room<span class="c">Cancel</span></div>
+<div class="yb"><span class="tag">P</span>Parking space<span class="c">Cancel</span></div></div>
+<div class="panel"><h3>Book for others</h3>
+<label>Where</label><div class="two"><div class="f">Contractors room ▾</div><div class="f">− 2 +</div></div>
+<label>Names (optional)</label><div class="f" style="margin-bottom:6px">Guest from Zagreb office</div><div class="f">Name, or leave empty</div>
+<div class="go">Reserve 2 places</div></div>
+</aside></div>
+</body></html>

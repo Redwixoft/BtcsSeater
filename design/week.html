@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Seater: Week</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2230;--ink2:#2c3244;--ground:#eef0f4;--card:#fff;--c:#f2683a;--m:#2fb38f;--p:#f2c12e;--mute:#5d6475;--line:#d7dbe3;--full:#b4361a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;min-height:900px;background:var(--ground);font-family:Barlow,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.top{height:72px;background:var(--ink);color:#fff;display:flex;align-items:center;padding:0 40px;gap:28px}
+.brand{font-family:'Barlow Condensed';font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.02em}.brand span{color:var(--c)}
+.nav{display:flex;align-items:center;gap:12px;font-weight:600}
+.nav b{background:var(--ink2);width:34px;height:34px;border-radius:6px;display:grid;place-items:center}
+.views{display:flex;background:var(--ink2);border-radius:8px;padding:4px;margin-left:12px}
+.views span{padding:7px 16px;border-radius:5px;font-weight:600;color:#c9cdd8}
+.views .on{background:#fff;color:var(--ink)}
+.me{margin-left:auto;font-weight:500;color:#c9cdd8}.me b{color:#fff;background:var(--ink2);padding:8px 14px;border-radius:6px;margin-left:8px}
+.sheet{margin:24px 40px;background:var(--card);border-radius:14px;padding:28px 32px}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:22px}
+.head h1{font-family:'Barlow Condensed';font-size:34px;font-weight:800;text-transform:uppercase}
+.head p{color:var(--mute);font-weight:500}
+.legend{margin-left:auto;display:flex;gap:18px;font-weight:600;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:170px repeat(5,1fr);gap:10px 12px}
+.dh{padding:0 4px 8px;border-bottom:2px solid var(--ink)}
+.dh h2{font-family:'Barlow Condensed';font-size:24px;font-weight:800;text-transform:uppercase}
+.dh p{color:var(--mute);font-weight:600;font-size:14px}
+.dh.today h2::after{content:'Today';font-family:Barlow;font-size:12px;font-weight:700;background:var(--ink);color:#fff;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:4px}
+.rh{display:flex;flex-direction:column;justify-content:center;padding-left:4px}
+.rh h3{font-family:'Barlow Condensed';font-size:24px;font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.rh h3 i{width:14px;height:14px;border-radius:3px}
+.rh p{color:var(--mute);font-weight:600;font-size:14px;margin-left:24px}
+.tk{position:relative;border-radius:10px;padding:14px 16px 12px;color:var(--ink);min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
+.tk::before,.tk::after{content:'';position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--card);transform:translateY(-50%)}
+.tk::before{left:-8px}.tk::after{right:-8px}
+.C .tk{background:var(--c)}.M .tk{background:var(--m)}.P .tk{background:var(--p)}
+.big{display:flex;align-items:baseline;gap:8px}
+.big b{font-family:'Barlow Condensed';font-size:52px;font-weight:800;line-height:.9}
+.big span{font-weight:700;font-size:15px}
+.notch{display:flex;gap:3px;border-top:2px dashed rgba(29,34,48,.45);padding-top:9px}
+.notch i{flex:1;height:8px;border-radius:2px;background:rgba(29,34,48,.78)}
+.notch i.e{background:rgba(255,255,255,.75)}
+.you{position:absolute;top:12px;right:14px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
+.tk.full{background:#e4e7ee;color:var(--full)}
+.tk.full .big b{font-size:38px;letter-spacing:.04em}
+.tk.full .notch{border-top-color:#b8bdc9}.tk.full .notch i{background:#9aa1b0}
+.tk.hover{outline:3px solid var(--ink);outline-offset:2px}
+.pop{position:absolute;z-index:2;top:calc(100% + 10px);left:-6px;width:270px;background:var(--ink);color:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 10px 24px rgba(29,34,48,.3)}
+.pop h4{font-family:'Barlow Condensed';font-size:18px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.pop li{list-style:none;padding:4px 0;border-top:1px solid #3a4157;font-weight:500;display:flex;justify-content:space-between}
+.pop li span{color:#b8bdc9;font-size:14px}
+.pop .open{margin-top:10px;font-weight:700;color:var(--p)}
+.past .tk{opacity:.45}
+.tot{display:grid;grid-template-columns:170px repeat(5,1fr);gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-weight:600;color:var(--mute)}
+.tot b{color:var(--ink)}
+</style></head><body>
+<div class="top"><div class="brand">Seat<span>er</span></div>
+<div class="nav"><b>‹</b>Week 48 · 23–27 Nov 2026<b>›</b></div>
+<div class="views"><span>Day</span><span class="on">Week</span><span>Month</span></div>
+<div class="me">Signed in as<b>Maja Horvat</b></div></div>
+<div class="sheet">
+<div class="head"><h1>Week 48</h1><p>Places left each day. Click a ticket to book or see who is in.</p>
+<div class="legend"><span><i style="background:var(--ink)"></i>Taken</span><span><i style="background:#fff;border:1.5px solid #9aa1b0"></i>Free</span><span><b style="background:var(--ink);color:#fff;font-size:12px;padding:2px 7px;border-radius:4px;margin-right:6px">You</b>Your booking</span></div></div>
+<div class="grid">
+<div></div>
+<div class="dh"><h2>Mon 23</h2><p>6 places · parking full</p></div>
+<div class="dh"><h2>Tue 24</h2><p>11 places · 2 parking</p></div>
+<div class="dh"><h2>Wed 25</h2><p>1 place · 1 parking</p></div>
+<div class="dh"><h2>Thu 26</h2><p>16 places · 3 parking</p></div>
+<div class="dh"><h2>Fri 27</h2><p>20 places · 5 parking</p></div>
+
+<div class="rh"><h3><i style="background:var(--c)"></i>Contractors</h3><p>9 places</p></div>
+<div class="C"><div class="tk"><div class="big"><b>3</b><span>left of 9</span></div><div class="notch"><i></i><i></i><i></i><i></i><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div></div>
+<div class="C"><div class="tk"><div class="big"><b>5</b><span>left of 9</span></div><div class="notch"><i></i><i></i><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div></div>
+<div class="C"><div class="tk"><div class="big"><b>1</b><span>left of 9</span></div><div class="notch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="e"></i></div></div></div>
+<div class="C"><div class="tk"><div class="big"><b>7</b><span>left of 9</span></div><div class="notch"><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div></div>
+<div class="C"><div class="tk"><div class="big"><b>9</b><span>left of 9</span></div><div class="notch"><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div></div>
+
+<div class="rh"><h3><i style="background:var(--m)"></i>Moca</h3><p>11 places</p></div>
+<div class="M"><div class="tk"><span class="you">You</span><div class="big"><b>3</b><span>left of 11</span></div><div class="notch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div></div>
+<div class="M"><div class="tk hover"><span class="you">You</span><div class="big"><b>6</b><span>left of 11</span></div><div class="notch"><i></i><i></i><i></i><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div>
+<div class="pop"><h4>Moca · Tue 24</h4><ul><li>Maja Horvat<span>you</span></li><li>Sara Lind</li><li>Petra Jurić</li><li>Guest<span>by Tim Roth</span></li><li>Tim Roth</li></ul><p class="open">Open Tuesday →</p></div></div></div>
+<div class="M"><div class="tk full"><div class="big"><b>FULL</b></div><div class="notch"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="M"><div class="tk"><div class="big"><b>9</b><span>left of 11</span></div><div class="notch"><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div></div>
+<div class="M"><div class="tk"><div class="big"><b>11</b><span>left of 11</span></div><div class="notch"><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div></div>
+
+<div class="rh"><h3><i style="background:var(--p)"></i>Parking</h3><p>5 spaces</p></div>
+<div class="P"><div class="tk full"><span class="you">You</span><div class="big"><b>FULL</b></div><div class="notch"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="P"><div class="tk"><div class="big"><b>2</b><span>left of 5</span></div><div class="notch"><i></i><i></i><i></i><i class="e"></i><i class="e"></i></div></div></div>
+<div class="P"><div class="tk"><div class="big"><b>1</b><span>left of 5</span></div><div class="notch"><i></i><i></i><i></i><i></i><i class="e"></i></div></div></div>
+<div class="P"><div class="tk"><div class="big"><b>3</b><span>left of 5</span></div><div class="notch"><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div></div>
+<div class="P"><div class="tk"><div class="big"><b>5</b><span>left of 5</span></div><div class="notch"><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div></div></div>
+</div>
+</div>
+</body></html>

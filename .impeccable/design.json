@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-20T00:00:00Z",
+  "title": "Design System: Seater",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1d2230", "tonalRamp": ["#1d2230","#343d56","#4b587c","#6373a1","#8996b8","#b0b8cf","#cfd4e2","#eff1f5"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink Raised", "canonical": "#2c3244", "tonalRamp": ["#1e222e","#363d54","#4e5979","#67759d","#8c97b5","#b2b8cd","#d1d5e1","#f0f1f5"] },
+      "ink-3": { "role": "neutral", "displayName": "Ink Hover", "canonical": "#3a4157", "tonalRamp": ["#1f222e","#373e53","#505977","#69759b","#8e97b4","#b3b9cc","#d1d5e0","#f0f1f5"] },
+      "on-ink-mute": { "role": "neutral", "displayName": "Rail Mute", "canonical": "#c3c8d4", "tonalRamp": ["#20242d","#394050","#535d74","#6d7a97","#919ab0","#b5bbca","#d2d6df","#f0f1f4"] },
+      "ground": { "role": "neutral", "displayName": "Cool Ground", "canonical": "#eef0f4", "tonalRamp": ["#1e242e","#364054","#4e5c79","#67799d","#8c9ab5","#b2bbcd","#d1d6e1","#f0f1f5"] },
+      "sheet": { "role": "neutral", "displayName": "Sheet White", "canonical": "#ffffff", "tonalRamp": ["#262626","#454545","#636363","#828282","#a1a1a1","#bfbfbf","#d9d9d9","#f2f2f2"] },
+      "sunk": { "role": "neutral", "displayName": "Sunk Grey", "canonical": "#e3e6ed", "tonalRamp": ["#1e232f","#363f54","#4e5b79","#67779d","#8c98b5","#b1bacd","#d0d5e1","#eff1f5"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#d7dbe3", "tonalRamp": ["#20242d","#394151","#525e75","#6c7b98","#909bb1","#b4bbcb","#d2d6e0","#f0f2f4"] },
+      "line-strong": { "role": "neutral", "displayName": "Firm Line", "canonical": "#b8bdc9", "tonalRamp": ["#21242b","#3b414e","#565e71","#717b93","#949bad","#b7bcc8","#d4d7de","#f1f2f4"] },
+      "mute": { "role": "neutral", "displayName": "Mute", "canonical": "#555c6d", "tonalRamp": ["#22242b","#3c414d","#575e70","#737c92","#959cac","#b7bcc7","#d4d7dd","#f1f2f4"] },
+      "full": { "role": "tertiary", "displayName": "Full Brick", "canonical": "#a8321a", "tonalRamp": ["#42140a","#772312","#ac331b","#de4627","#e6735c","#eea091","#f5c6bd","#fcece9"] },
+      "contractors": { "role": "primary", "displayName": "Contractors Orange", "canonical": "#f2683a", "tonalRamp": ["#481505","#812709","#bb380c","#f04b15","#f3774e","#f7a387","#fac8b7","#fdede7"] },
+      "moca": { "role": "secondary", "displayName": "Moca Mint", "canonical": "#2fb38f", "tonalRamp": ["#103d30","#1d6d57","#299e7e","#39cba3","#6ad8ba","#9ae4d0","#c2efe3","#ebfaf6"] },
+      "parking": { "role": "secondary", "displayName": "Parking Yellow", "canonical": "#f2c12e", "tonalRamp": ["#483704","#826308","#bb8f0c","#f0b914","#f4ca4d","#f8db87","#fbeab7","#fef8e7"] },
+      "free-notch": { "role": "neutral", "displayName": "Notch Free", "canonical": "rgba(255,255,255,.78)" },
+      "taken-notch": { "role": "neutral", "displayName": "Notch Taken", "canonical": "rgba(29,34,48,.8)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Sign-in heading and the vertical sign-in wordmark; uppercase." },
+      "headline": { "displayName": "Headline", "purpose": "Sheet headings such as the week title; uppercase." },
+      "title": { "displayName": "Title", "purpose": "Space names on day strips (30px), week heads (24px), day tabs and month day numbers (22px), side headings (20px); uppercase." },
+      "numeral-hero": { "displayName": "Numeral Hero", "purpose": "Places left on week tickets; 42px below 1180px, 36px below 820px." },
+      "numeral": { "displayName": "Numeral", "purpose": "Stub numbers on rolls (26px) and mini-ticket counts (28px)." },
+      "body": { "displayName": "Body", "purpose": "Sentences and names; tabular numerals set globally." },
+      "label": { "displayName": "Label", "purpose": "Buttons, counts, field labels, legends (14 to 15px, 700)." },
+      "caption": { "displayName": "Caption", "purpose": "Stub 'by' lines, the You tag, mini-ticket 'left', the phone week ticket space label (uppercase, 0.05em)." }
+    },
+    "shadows": [
+      { "name": "overlay", "value": "0 12px 28px rgba(29,34,48,.28)", "purpose": "Floating panels: name menu (.28), peek (.32), toast (.3)." },
+      { "name": "ticket-lift", "value": "0 6px 14px rgba(29,34,48,.16)", "purpose": "Hovered week ticket, paired with translateY(-2px)." },
+      { "name": "card-hover", "value": "0 4px 12px rgba(29,34,48,.1)", "purpose": "Hovered month day card, with ink border." },
+      { "name": "tear", "value": "0 10px 18px rgba(29,34,48,.25)", "purpose": "Start frame of the tear animation on a freshly booked stub." },
+      { "name": "field-focus", "value": "0 0 0 3px rgba(242,104,58,.35)", "purpose": "Orange halo on focused inputs and selects." },
+      { "name": "own-ring", "value": "inset 0 0 0 3px #1d2230", "purpose": "Marks your own stub (2.5px on mini tickets)." },
+      { "name": "free-outline", "value": "inset 0 0 0 2px #d7dbe3", "purpose": "Outline of free stubs; becomes 2px ink on hover." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.16,1,.3,1)", "purpose": "The house curve for tear, issue, press, peek and toast." },
+      { "name": "tear", "value": "0.55s; from translateY(-10px) rotate(-5deg) scale(1.08) to none", "purpose": "A stub just torn off settles into the roll." },
+      { "name": "issue", "value": "0.7s; from translateY(16px) rotate(-1.5deg) to none", "purpose": "The sign-in ticket is issued." },
+      { "name": "state", "value": "0.15s", "purpose": "Colour, border and press transitions." },
+      { "name": "peek", "value": "0.16s after a 0.12s delay", "purpose": "Who-is-in preview on week ticket hover or focus." },
+      { "name": "toast", "value": "opacity 0.2s, rise 20px over 0.3s", "purpose": "Status toast." },
+      { "name": "reduced-motion", "value": "animation:none; transition:none", "purpose": "Everything static under prefers-reduced-motion: reduce." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "1180px" },
+      { "name": "phone", "value": "820px" },
+      { "name": "narrow", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Default action: Take a place, Continue, Try again.",
+      "html": "<button class=\"ds-btn ds-btn-ink\">Take a place</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:6px;border:0;font-family:Barlow,system-ui,sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:background-color .15s,transform .15s cubic-bezier(.16,1,.3,1)} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:3px solid #1d2230;outline-offset:2px} .ds-btn-ink{background:#1d2230;color:#fff} .ds-btn-ink:hover{background:#3a4157}"
+    },
+    {
+      "name": "Ticket Button",
+      "kind": "button",
+      "refersTo": "button-ticket",
+      "description": "Tear off tickets for others; orange with ink text.",
+      "html": "<button class=\"ds-btn-ticket\">Tear off 1 ticket</button>",
+      "css": ".ds-btn-ticket{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:6px;border:0;background:#f2683a;color:#1d2230;font-family:Barlow,system-ui,sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s cubic-bezier(.16,1,.3,1)} .ds-btn-ticket:hover{filter:brightness(1.06)} .ds-btn-ticket:active{transform:translateY(1px)} .ds-btn-ticket:focus-visible{outline:3px solid #1d2230;outline-offset:2px}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action such as Change name.",
+      "html": "<button class=\"ds-btn-outline\">Change name</button>",
+      "css": ".ds-btn-outline{min-height:44px;padding:0 16px;border-radius:6px;background:transparent;color:#1d2230;border:1.5px solid #b8bdc9;font-family:Barlow,system-ui,sans-serif;font-weight:700;font-size:15px;cursor:pointer} .ds-btn-outline:hover{border-color:#1d2230} .ds-btn-outline:focus-visible{outline:3px solid #1d2230;outline-offset:2px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field, firm-line border, orange focus halo.",
+      "html": "<input class=\"ds-input\" placeholder=\"Guest 1 name (optional)\">",
+      "css": ".ds-input{width:260px;min-height:46px;border:1.5px solid #b8bdc9;border-radius:6px;padding:0 12px;background:#fff;color:#1d2230;font-family:Barlow,system-ui,sans-serif;font-size:16px} .ds-input::placeholder{color:#697083} .ds-input:focus{outline:none;border-color:#1d2230;box-shadow:0 0 0 3px rgba(242,104,58,.35)}"
+    },
+    {
+      "name": "Stepper",
+      "kind": "input",
+      "refersTo": "stepper",
+      "description": "Quantity of guest tickets.",
+      "html": "<div class=\"ds-stepper\"><button aria-label=\"One fewer\"><svg viewBox=\"0 0 20 20\"><path d=\"M5 10h10\"/></svg></button><output>1</output><button aria-label=\"One more\"><svg viewBox=\"0 0 20 20\"><path d=\"M5 10h10M10 5v10\"/></svg></button></div>",
+      "css": ".ds-stepper{display:inline-flex;align-items:center;border:1.5px solid #b8bdc9;border-radius:6px;height:46px;background:#fff;font-family:Barlow,system-ui,sans-serif} .ds-stepper button{width:40px;height:100%;border:0;background:transparent;display:grid;place-items:center;color:#1d2230;cursor:pointer} .ds-stepper button:focus-visible{outline:3px solid #1d2230;outline-offset:2px;border-radius:4px} .ds-stepper svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round} .ds-stepper output{min-width:2ch;text-align:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "View Switch",
+      "kind": "nav",
+      "refersTo": "view-switch",
+      "description": "Segmented Day/Week/Month control on the ink rail.",
+      "html": "<div class=\"ds-rail\"><div class=\"ds-views\"><button aria-pressed=\"true\">Day</button><button aria-pressed=\"false\">Week</button><button aria-pressed=\"false\">Month</button></div></div>",
+      "css": ".ds-rail{background:#1d2230;padding:12px;display:inline-block} .ds-views{display:flex;background:#2c3244;border-radius:8px;padding:4px;font-family:Barlow,system-ui,sans-serif} .ds-views button{border:0;background:transparent;color:#c3c8d4;font-weight:600;font-size:16px;padding:0 16px;height:34px;border-radius:5px;cursor:pointer} .ds-views button:hover{color:#fff} .ds-views button[aria-pressed=\"true\"]{background:#fff;color:#1d2230} .ds-views button:focus-visible{outline:3px solid #f2c12e;outline-offset:2px}"
+    },
+    {
+      "name": "Roll of Stubs",
+      "kind": "custom",
+      "refersTo": "stub-taken-contractors",
+      "description": "A space's day as a perforated roll: taken stubs in ticket colour, your stub ringed in ink, free stubs outlined, notches punched at the ends.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-roll\"><div class=\"ds-stub ds-taken\"><span class=\"ds-n\">01</span><span class=\"ds-name\">Ana Kovac</span></div><div class=\"ds-stub ds-taken ds-mine\"><span class=\"ds-n\">02<i>You</i></span><span class=\"ds-name\">Maja Horvat</span></div><button class=\"ds-stub ds-free\"><span class=\"ds-n\">03</span><span class=\"ds-take\">Take</span></button></div></div>",
+      "css": ".ds-sheet{background:#fff;padding:24px 32px;border-radius:14px;font-family:Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums} .ds-roll{display:grid;grid-template-columns:repeat(3,96px)} .ds-stub{position:relative;min-height:100px;padding:10px 9px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:0;font:inherit} .ds-stub+.ds-stub{border-left:2px dashed rgba(29,34,48,.35)} .ds-stub:first-child{border-radius:10px 0 0 10px} .ds-stub:last-child{border-radius:0 10px 10px 0} .ds-stub:first-child::before,.ds-stub:last-child::after{content:'';position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;transform:translateY(-50%)} .ds-stub:first-child::before{left:-8px} .ds-stub:last-child::after{right:-8px;box-shadow:inset 0 0 0 2px #d7dbe3;clip-path:inset(0 50% 0 0)} .ds-taken{background:#f2683a;color:#1d2230} .ds-mine{box-shadow:inset 0 0 0 3px #1d2230} .ds-n{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:26px;line-height:1} .ds-n i{font-style:normal;font-family:Barlow,system-ui,sans-serif;font-size:11px;font-weight:700;background:#1d2230;color:#fff;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:5px} .ds-name{font-weight:700;font-size:13px;line-height:1.2} .ds-free{background:#fff;color:#8a90a0;box-shadow:inset 0 0 0 2px #d7dbe3;cursor:pointer;transition:background-color .15s,box-shadow .15s} .ds-take{font-weight:700;font-size:14px;color:#1d2230} .ds-free:hover{background:#eef0f4;box-shadow:inset 0 0 0 2px #1d2230;color:#1d2230} .ds-free:focus-visible{outline:3px solid #1d2230;outline-offset:2px}"
+    },
+    {
+      "name": "Week Ticket",
+      "kind": "card",
+      "refersTo": "week-ticket",
+      "description": "Places left for one space on one day, with notch pips; full tickets go grey.",
+      "html": "<div class=\"ds-sheet2\"><button class=\"ds-tk\"><span class=\"ds-big\"><b>3</b><span>left of 11</span></span><span class=\"ds-notch\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=\"e\"></i><i class=\"e\"></i><i class=\"e\"></i></span></button><button class=\"ds-tk ds-full\"><span class=\"ds-big\"><b>FULL</b></span><span class=\"ds-notch\"><i></i><i></i><i></i><i></i><i></i></span></button></div>",
+      "css": ".ds-sheet2{background:#fff;padding:24px;display:grid;grid-template-columns:repeat(2,180px);gap:12px;font-family:Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums} .ds-tk{position:relative;border:0;border-radius:10px;padding:12px 16px;background:#2fb38f;color:#1d2230;min-height:116px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;text-align:left;font:inherit;cursor:pointer;transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s} .ds-tk::before,.ds-tk::after{content:'';position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;transform:translateY(-50%)} .ds-tk::before{left:-8px} .ds-tk::after{right:-8px} .ds-tk:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(29,34,48,.16)} .ds-tk:focus-visible{outline:3px solid #1d2230;outline-offset:2px} .ds-big{display:flex;align-items:baseline;gap:8px} .ds-big b{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:52px;font-weight:800;line-height:.9} .ds-big span{font-weight:700;font-size:15px} .ds-notch{display:flex;gap:3px;border-top:2px dashed rgba(29,34,48,.45);padding-top:9px} .ds-notch i{flex:1;height:8px;border-radius:2px;background:rgba(29,34,48,.8)} .ds-notch i.e{background:rgba(255,255,255,.78)} .ds-full{background:#e3e6ed;color:#a8321a} .ds-full .ds-big b{font-size:40px;letter-spacing:.04em} .ds-full .ds-notch{border-top-color:#b8bdc9} .ds-full .ds-notch i{background:#9aa1b0}"
+    },
+    {
+      "name": "Your Ticket Row",
+      "kind": "custom",
+      "refersTo": "you-tag",
+      "description": "Own booking in the side list: mini-stub, space and detail, isolated Cancel.",
+      "html": "<ul class=\"ds-mine\"><li><span class=\"ds-mini\"></span><span class=\"ds-what\">Moca room<small>Your place</small></span><button class=\"ds-cancel\">Cancel</button></li></ul>",
+      "css": ".ds-mine{list-style:none;margin:0;padding:0;width:300px;font-family:Barlow,system-ui,sans-serif;color:#1d2230} .ds-mine li{display:flex;align-items:center;gap:12px;background:#eef0f4;border-radius:10px;padding:12px 12px 12px 16px} .ds-mini{position:relative;width:22px;height:28px;border-radius:4px;flex:none;background:#2fb38f} .ds-mini::before,.ds-mini::after{content:'';position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:#eef0f4;transform:translateY(-50%)} .ds-mini::before{left:-4px} .ds-mini::after{right:-4px} .ds-what{font-weight:700;min-width:0} .ds-what small{display:block;font-weight:500;color:#555c6d;font-size:14px} .ds-cancel{margin-left:auto;border:1.5px solid #b8bdc9;background:transparent;border-radius:6px;padding:0 12px;height:36px;font:inherit;font-weight:600;font-size:14px;color:#555c6d;cursor:pointer} .ds-cancel:hover,.ds-cancel:focus-visible{border-color:#a8321a;color:#a8321a;background:#fff} .ds-cancel:focus-visible{outline:3px solid #1d2230;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cloakroom Roll",
+    "overview": "Every place in the office is a numbered cloakroom ticket, and booking tears one off with your name on it. The interface is a working counter: an ink rail across the top, a cool grey ground, white work sheets laid on it, and on those sheets rolls of coloured tickets, one colour per space. Taken places are solid coloured stubs carrying a name; free places are white stubs with an outlined edge, waiting to be torn. Counts of places left are the loudest thing on every screen, set in condensed heavy numerals with tabular figures.\n\nThe world is dense but legible: perforated dashed seams between stubs, half-moon punched notches at the ends of every roll and on every ticket's sides, uppercase condensed names for spaces and days. Depth is almost entirely flat; tickets lift only when touched or when freshly torn. The system refuses the generic blue-chip calendar grid: availability is never a coloured dot in a cell, it is a ticket you could hold.",
+    "keyCharacteristics": [
+      "Ink rail, cool grey ground, white sheets; three ticket colours, one per space.",
+      "Ticket silhouettes everywhere: perforated dashed seams and circular punched notches cut in the colour of the surface beneath.",
+      "Barlow Condensed 800 uppercase for numerals, space names and day names; Barlow for everything else; tabular numerals globally.",
+      "Ink text on every ticket colour.",
+      "Flat at rest; lift and shadow are responses to hover, overlay or the tear."
+    ],
+    "rules": [
+      { "name": "The One Colour Per Space Rule", "body": "Each space owns exactly one ticket colour, used identically on stubs, week tickets, month mini tickets, swatches and mini-stubs. A new space gets a new ticket colour, never a tint of an existing one.", "section": "colors" },
+      { "name": "The Ink On Tickets Rule", "body": "Text on a ticket colour is always ink, never white. The only white-on-orange in the build is the decorative \"er\" of the sign-in wordmark at 44px.", "section": "colors" },
+      { "name": "The Full Is Grey Rule", "body": "A sold-out ticket loses its colour: sunk grey fill with \"FULL\" in Full Brick. Colour means places remain.", "section": "colors" },
+      { "name": "The Selected Day Rule", "body": "Only the selected day is in full colour; swatches on unselected day tabs drop to 55% opacity.", "section": "colors" },
+      { "name": "The Tabular Everywhere Rule", "body": "Numerals are tabular on every surface; counts must never shift width as they change.", "section": "typography" },
+      { "name": "The Condensed Is Stamped Rule", "body": "Barlow Condensed is for numbers and for names of spaces, days and periods, always uppercase. Sentences, buttons and people's names are Barlow.", "section": "typography" },
+      { "name": "The Flat At Rest Rule", "body": "Nothing casts a shadow at rest. Depth is a response to touch, overlay or the tear.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do make every place a ticket: rolls of stubs on the day, one ticket per space per day on the week, mini tickets on the month.",
+      "Do cut punched notches in the colour of the surface the ticket sits on, and separate stubs with dashed perforations.",
+      "Do set ink text on every ticket colour (Contractors, Moca, Parking) and on full tickets use Full Brick on sunk grey.",
+      "Do show the count of places left as the largest element, in Barlow Condensed 800 with tabular numerals.",
+      "Do keep focus visible: a 3px ink outline offset 2px on light surfaces, a Parking Yellow outline on the ink rail and sign-in, and the orange halo on fields.",
+      "Do keep tap targets at 40px or more on the rail and 44px for buttons.",
+      "Do isolate Cancel from Take: Cancel lives only in your own ticket rows.",
+      "Do strip motion entirely under reduced motion."
+    ],
+    "donts": [
+      "Don't draw a generic calendar grid of coloured dots or chips for availability.",
+      "Don't put white text on a ticket colour.",
+      "Don't keep a ticket coloured once it is full.",
+      "Don't shadow anything at rest.",
+      "Don't let a phone roll row end with a single orphan stub.",
+      "Don't rely on colour alone: every ticket carries its number, count, name or space label."
+    ]
+  }
+}

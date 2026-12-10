@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Seater: Magnet Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--board:#f6f7f6;--ink:#16181d;--blue:#2453d6;--red:#e2452f;--green:#26a269;--yellow:#e8b200;--tape:#2a2d33;--mute:#6b7280;--frame:#c9ccd1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:#dfe2e6;font-family:Figtree,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:68px;display:flex;align-items:center;padding:0 36px;gap:24px}
+.logo{font-weight:800;font-size:22px}.logo i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--red);margin-right:8px;box-shadow:inset -2px -2px 0 rgba(0,0,0,.2)}
+.wk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:16px}
+.wk b{background:#fff;border:1px solid var(--frame);border-radius:8px;width:34px;height:34px;display:grid;place-items:center}
+.today{border:1px solid var(--frame);background:#fff;border-radius:8px;padding:7px 14px;font-weight:600}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:600}
+.mag{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:999px;padding:5px 12px 5px 5px;font-weight:600;font-size:14px;box-shadow:0 2px 0 rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.08)}
+.mag i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800;box-shadow:inset -2px -2px 0 rgba(0,0,0,.18)}
+.board{margin:0 36px;height:800px;background:var(--board);border:10px solid #b8bcc3;border-radius:14px;box-shadow:inset 0 0 0 1px #fff,0 6px 20px rgba(0,0,0,.08);display:grid;grid-template-columns:200px repeat(5,1fr);grid-template-rows:64px repeat(3,1fr) 62px}
+.h{border-bottom:3px solid var(--tape);display:flex;align-items:flex-end;padding:0 16px 10px;font-weight:800;font-size:20px;color:var(--blue)}
+.h small{font-weight:600;color:var(--mute);font-size:14px;margin-left:8px}
+.h.on{background:#eaf0ff}
+.rh{border-right:3px solid var(--tape);padding:18px 16px;border-bottom:2px solid #cfd3d8}
+.rh h2{font-size:22px;font-weight:800}
+.rh p{color:var(--mute);font-weight:600;margin-top:4px}
+.cell{border-bottom:2px solid #cfd3d8;border-right:1px solid #e1e3e6;padding:12px;display:flex;flex-direction:column;gap:7px}
+.cell.on{background:#f3f6ff}
+.cnt{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.cnt .full{color:var(--red)}
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.dots b{width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.dots b.e{background:transparent;border:2px dashed #9aa0a8}
+.mags{display:flex;flex-direction:column;gap:6px}
+.mags .mag{font-size:13px;padding:3px 10px 3px 3px}
+.mags .mag i{width:20px;height:20px;font-size:10px}
+.more{font-size:13px;color:var(--mute);font-weight:600;padding-left:4px}
+.add{margin-top:auto;border:2px dashed #9aa0a8;border-radius:999px;text-align:center;padding:6px;font-weight:700;font-size:13px;color:var(--blue)}
+.mine{outline:2.5px solid var(--blue);outline-offset:1px}
+.foot{grid-column:1/-1;border-top:3px solid var(--tape);display:flex;align-items:center;gap:16px;padding:0 18px}
+.tray{font-weight:700;color:var(--mute);font-size:14px}
+.btn{background:var(--blue);color:#fff;border-radius:8px;padding:10px 16px;font-weight:700;font-size:14px}
+.btn2{border:2px solid var(--ink);border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px}
+</style></head><body>
+<div class="bar"><div class="logo"><i></i>Seater</div>
+<div class="wk"><b>‹</b><span>23 – 27 November 2026</span><b>›</b></div><span class="today">This week</span>
+<div class="who">You are <span class="mag"><i style="background:var(--blue)">MH</i>Maja Horvat</span></div></div>
+<div class="board">
+<div class="h" style="color:var(--ink)">Week 48</div>
+<div class="h on">Mon<small>23</small></div><div class="h">Tue<small>24</small></div><div class="h">Wed<small>25</small></div><div class="h">Thu<small>26</small></div><div class="h">Fri<small>27</small></div>
+
+<div class="rh"><h2>Contractors</h2><p>9 places</p></div>
+<div class="cell on"><div class="cnt"><span>3 free</span><span class="dots"><b></b><b></b><b></b><b></b><b></b><b></b><b class="e"></b><b class="e"></b><b class="e"></b></span></div>
+<div class="mags"><span class="mag"><i style="background:var(--red)">AK</i>Ana Kovač</span><span class="mag"><i style="background:var(--green)">MB</i>Marko Babić</span><span class="mag"><i style="background:var(--yellow)">JW</i>Jonas Weber</span><span class="more">+ Lea Novak & 2 guests</span></div><div class="add">+ Put my magnet</div></div>
+<div class="cell"><div class="cnt"><span>5 free</span><span class="dots"><b></b><b></b><b></b><b></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b></span></div>
+<div class="mags"><span class="mag"><i style="background:var(--green)">MB</i>Marko Babić</span><span class="mag"><i style="background:var(--red)">AK</i>Ana Kovač</span><span class="more">+ 2 more</span></div><div class="add">+ Put my magnet</div></div>
+<div class="cell"><div class="cnt"><span>1 free</span><span class="dots"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="e"></b></span></div>
+<div class="mags"><span class="mag"><i style="background:var(--yellow)">JW</i>Jonas Weber</span><span class="mag"><i style="background:var(--red)">LN</i>Lea Novak</span><span class="more">+ 6 more</span></div><div class="add">+ Put my magnet</div></div>
+<div class="cell"><div class="cnt"><span>7 free</span><span class="dots"><b></b><b></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b></span></div>
+<div class="mags"><span class="mag"><i style="background:var(--green)">IP</i>Ivan Perić</span><span class="mag"><i style="background:var(--red)">AK</i>Ana Kovač</span></div><div class="add">+ Put my magnet</div></div>
+<div class="cell"><div class="cnt"><span>9 free</span><span class="dots"><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b></span></div><div class="more">Nobody yet</div><div class="add">+ Put my magnet</div></div>
+
+<div class="rh"><h2>Moca</h2><p>11 places</p></div>
+<div class="cell on"><div class="cnt"><span>3 free</span><span class="dots"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="e"></b><b class="e"></b><b class="e"></b></span></div>
+<div class="mags"><span class="mag mine"><i style="background:var(--blue)">MH</i>Maja Horvat</span><span class="mag"><i style="background:var(--green)">PJ</i>Petra Jurić</span><span class="mag"><i style="background:var(--red)">IP</i>Ivan Perić</span><span class="more">+ 5 more</span></div><div class="add">+ Put my magnet</div></div>
+<div class="cell"><div class="cnt"><span>6 free</span><span class="dots"><b></b><b></b><b></b><b></b><b></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b></span></div>
+<div class="mags"><span class="mag mine"><i style="background:var(--blue)">MH</i>Maja Horvat</span><span class="mag"><i style="background:var(--yellow)">SL</i>Sara Lind</span><span class="more">+ 3 more</span></div><div class="add">+ Put my magnet</div></div>
+<div class="cell"><div class="cnt"><span class="full">Full</span><span class="dots"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span></div>
+<div class="mags"><span class="mag"><i style="background:var(--green)">PJ</i>Petra Jurić</span><span class="mag"><i style="background:var(--red)">TR</i>Tim Roth</span><span class="more">+ 9 more</span></div></div>
+<div class="cell"><div class="cnt"><span>9 free</span><span class="dots"><b></b><b></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b><b class="e"></b></span></div>
+<div class="mags"><span class="mag"><i style="background:var(--yellow)">NK</i>Nina Kos</span><span class="mag"><i style="background:var(--green)">EM</i>Eva Marić</span></div><div class="add">+ Put my magnet</div></div>
+<div class="cell"><div class="cnt"><span>11 free</span></div><div class="more">Nobody yet</div><div class="add">+ Put my magnet</div></div>
+
+<div class="rh"><h2>Parking</h2><p>5 spaces</p></div>
+<div class="cell on"><div class="cnt"><span class="full">Full</span><span class="dots"><b></b><b></b><b></b><b></b><b></b></span></div>
+<div class="mags"><span class="mag mine"><i style="background:var(--blue)">MH</i>Maja Horvat</span><span class="mag"><i style="background:var(--green)">MB</i>Marko Babić</span><span class="more">+ 3 more</span></div></div>
+<div class="cell"><div class="cnt"><span>2 free</span><span class="dots"><b></b><b></b><b></b><b class="e"></b><b class="e"></b></span></div><div class="mags"><span class="mag"><i style="background:var(--red)">IP</i>Ivan Perić</span><span class="more">+ 2 more</span></div><div class="add">+ Put my magnet</div></div>
+<div class="cell"><div class="cnt"><span>1 free</span><span class="dots"><b></b><b></b><b></b><b></b><b class="e"></b></span></div><div class="mags"><span class="mag"><i style="background:var(--green)">EM</i>Eva Marić</span><span class="more">+ 3 more</span></div><div class="add">+ Put my magnet</div></div>
+<div class="cell"><div class="cnt"><span>3 free</span><span class="dots"><b></b><b></b><b class="e"></b><b class="e"></b><b class="e"></b></span></div><div class="mags"><span class="mag"><i style="background:var(--yellow)">SL</i>Sara Lind</span></div><div class="add">+ Put my magnet</div></div>
+<div class="cell"><div class="cnt"><span>5 free</span></div><div class="more">Nobody yet</div><div class="add">+ Put my magnet</div></div>
+
+<div class="foot"><span class="tray">Magnet tray</span><span class="mag"><i style="background:var(--blue)">MH</i>Maja Horvat</span><span class="mag"><i style="background:#9aa0a8">+</i>Guest magnets</span><span style="margin-left:auto" class="btn2">Book for others…</span><span class="btn">My week</span></div>
+</div>
+</body></html>

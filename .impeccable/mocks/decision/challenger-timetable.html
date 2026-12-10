@@ -1,0 +1,69 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Seater: Pocket Timetable</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e8b833;--k:#1c1c1c;--iv:#f4efe2;--red:#d6402b;--grn:#2f6b4f;--fs:17px}
+*{box-sizing:border-box;margin:0;padding:0;font-size:var(--fs)}
+body{width:1440px;height:900px;overflow:hidden;background:var(--gold);font-family:'Archivo Narrow',sans-serif;color:var(--k);font-variant-numeric:tabular-nums;line-height:1.35}
+.top{display:flex;align-items:center;gap:28px;padding:18px 40px;border-bottom:3px solid var(--k)}
+.top .t{background:var(--k);color:var(--gold);padding:6px 12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.top b{font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.top .me{margin-left:auto}.top .me b{text-transform:none;letter-spacing:0}
+.sheet{margin:22px 40px;background:var(--iv);border:3px solid var(--k);display:grid;grid-template-columns:200px repeat(5,1fr) 260px;height:780px}
+.hd{background:var(--k);color:var(--iv);padding:12px 14px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-right:1px solid #444}
+.hd.on{background:var(--red);color:#fff}
+.hd span{font-weight:400;letter-spacing:0;text-transform:none;opacity:.8;margin-left:6px}
+.rl{padding:14px;border-right:3px solid var(--k);border-bottom:2px solid var(--k)}
+.rl b{display:block;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.c{padding:14px;border-right:1px solid #cfc6ae;border-bottom:2px solid var(--k)}
+.c.on{background:#fbf7ec}
+.marks{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px}
+.marks i{width:13px;height:13px;border:2px solid var(--k);border-radius:50%}
+.marks i.x{background:var(--k)}.marks i.me{background:var(--grn);border-color:var(--grn)}
+.left{font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.left.full{color:var(--red);text-decoration:line-through}
+.nm{margin-top:6px;color:#3a3a3a}
+.nm b{font-weight:700;color:var(--grn)}
+.book{margin-top:8px;display:inline-block;border:2px solid var(--k);padding:2px 10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.side{grid-row:1/5;grid-column:7;border-left:3px solid var(--k);display:flex;flex-direction:column}
+.side .hd{border:0}
+.sb{padding:14px;border-bottom:2px solid var(--k)}
+.sb p{margin-bottom:6px}
+.sb .cx{float:right;color:#6a6a6a;text-decoration:underline}
+.fld{border:2px solid var(--k);padding:6px 10px;margin:6px 0;background:#fff}
+.fld.m{color:#7a7a7a}
+.go{background:var(--k);color:var(--gold);text-align:center;padding:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:10px}
+.key{padding:14px;margin-top:auto;border-top:2px solid var(--k)}
+.key span{display:inline-flex;align-items:center;gap:6px;margin-right:12px}
+.key i{width:13px;height:13px;border:2px solid var(--k);border-radius:50%;display:inline-block}
+</style></head><body>
+<div class="top"><span class="t">Seater</span><b>Week 48</b><span>Mon 23 – Fri 27 November 2026</span><span>‹ previous · next ›</span><span class="me">Signed in as <b>Maja Horvat</b></span></div>
+<div class="sheet">
+<div class="hd">Space</div><div class="hd on">Mon<span>23 Nov</span></div><div class="hd">Tue<span>24</span></div><div class="hd">Wed<span>25</span></div><div class="hd">Thu<span>26</span></div><div class="hd">Fri<span>27</span></div>
+<div class="side"><div class="hd">Your bookings</div>
+<div class="sb"><p><b>MON 23</b> Moca room <span class="cx">cancel</span></p><p><b>MON 23</b> Parking <span class="cx">cancel</span></p><p><b>TUE 24</b> Moca room <span class="cx">cancel</span></p></div>
+<div class="sb"><p><b>BOOK FOR OTHERS</b></p><div class="fld">Mon 23 · Contractors ▾</div><div class="fld">Places: − 2 +</div><div class="fld m">Name 1 (optional)</div><div class="fld m">Name 2 (optional)</div><div class="go">Reserve 2</div></div>
+<div class="key"><span><i style="background:#1c1c1c"></i>taken</span><span><i></i>free</span><span><i style="background:#2f6b4f;border-color:#2f6b4f"></i>you</span></div></div>
+
+<div class="rl"><b>Contractors</b>9 places</div>
+<div class="c on"><div class="marks"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></div><div class="left">3 left</div><div class="nm">Ana Kovač, Marko Babić, Jonas Weber, Lea Novak + 2 guests of Lea</div><span class="book">Book</span></div>
+<div class="c"><div class="marks"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i></div><div class="left">5 left</div><div class="nm">Marko Babić, Ana Kovač, Ivan Perić, Eva Marić</div><span class="book">Book</span></div>
+<div class="c"><div class="marks"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></div><div class="left">1 left</div><div class="nm">Jonas Weber, Lea Novak + 6</div><span class="book">Book</span></div>
+<div class="c"><div class="marks"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="left">7 left</div><div class="nm">Ivan Perić, Ana Kovač</div><span class="book">Book</span></div>
+<div class="c"><div class="marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="left">9 left</div><div class="nm">—</div><span class="book">Book</span></div>
+
+<div class="rl"><b>Moca</b>11 places</div>
+<div class="c on"><div class="marks"><i class="me"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i></div><div class="left">3 left</div><div class="nm"><b>You</b>, Petra Jurić, Ivan Perić, Sara Lind, Tim Roth + 3</div></div>
+<div class="c"><div class="marks"><i class="me"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="left">6 left</div><div class="nm"><b>You</b>, Sara Lind + 3</div></div>
+<div class="c"><div class="marks"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><div class="left full">Full</div><div class="nm">Petra Jurić, Tim Roth + 9</div></div>
+<div class="c"><div class="marks"><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="left">9 left</div><div class="nm">Nina Kos, Eva Marić</div><span class="book">Book</span></div>
+<div class="c"><div class="marks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="left">11 left</div><div class="nm">—</div><span class="book">Book</span></div>
+
+<div class="rl"><b>Parking</b>5 spaces</div>
+<div class="c on"><div class="marks"><i class="me"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><div class="left full">Full</div><div class="nm"><b>You</b>, Marko Babić, Ivan Perić, Eva Marić, guest of Lea</div></div>
+<div class="c"><div class="marks"><i class="x"></i><i class="x"></i><i class="x"></i><i></i><i></i></div><div class="left">2 left</div><div class="nm">Ivan Perić + 2</div><span class="book">Book</span></div>
+<div class="c"><div class="marks"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></div><div class="left">1 left</div><div class="nm">Eva Marić + 3</div><span class="book">Book</span></div>
+<div class="c"><div class="marks"><i class="x"></i><i class="x"></i><i></i><i></i><i></i></div><div class="left">3 left</div><div class="nm">Sara Lind + 1</div><span class="book">Book</span></div>
+<div class="c"><div class="marks"><i></i><i></i><i></i><i></i><i></i></div><div class="left">5 left</div><div class="nm">—</div><span class="book">Book</span></div>
+</div>
+</body></html>

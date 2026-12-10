@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Seater: Month</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2230;--ink2:#2c3244;--ground:#eef0f4;--card:#fff;--c:#f2683a;--m:#2fb38f;--p:#f2c12e;--mute:#5d6475;--line:#d7dbe3;--full:#b4361a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;min-height:900px;background:var(--ground);font-family:Barlow,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.top{height:72px;background:var(--ink);color:#fff;display:flex;align-items:center;padding:0 40px;gap:28px}
+.brand{font-family:'Barlow Condensed';font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.02em}.brand span{color:var(--c)}
+.nav{display:flex;align-items:center;gap:12px;font-weight:600}
+.nav b{background:var(--ink2);width:34px;height:34px;border-radius:6px;display:grid;place-items:center}
+.views{display:flex;background:var(--ink2);border-radius:8px;padding:4px;margin-left:12px}
+.views span{padding:7px 16px;border-radius:5px;font-weight:600;color:#c9cdd8}
+.views .on{background:#fff;color:var(--ink)}
+.me{margin-left:auto;font-weight:500;color:#c9cdd8}.me b{color:#fff;background:var(--ink2);padding:8px 14px;border-radius:6px;margin-left:8px}
+.sheet{margin:24px 40px;background:var(--card);border-radius:14px;padding:26px 32px}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.head h1{font-family:'Barlow Condensed';font-size:34px;font-weight:800;text-transform:uppercase}
+.legend{margin-left:auto;display:flex;gap:16px;font-weight:600;font-size:14px;color:var(--mute);align-items:center}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:12px;height:12px;border-radius:3px}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.wd{font-family:'Barlow Condensed';font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.04em;padding:0 4px 6px;border-bottom:2px solid var(--ink)}
+.d{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px 12px;min-height:118px;display:flex;flex-direction:column;gap:10px}
+.d .n{display:flex;justify-content:space-between;align-items:center;font-family:'Barlow Condensed';font-weight:800;font-size:22px}
+.d .n small{font-family:Barlow;font-size:12px;font-weight:700;background:var(--ink);color:#fff;padding:2px 7px;border-radius:4px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.s{position:relative;border-radius:6px;padding:6px 8px 5px;display:flex;flex-direction:column}
+.s::before,.s::after{content:'';position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--card);transform:translateY(-50%)}
+.s::before{left:-4px}.s::after{right:-4px}
+.s b{font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1}
+.s span{font-size:12px;font-weight:700}
+.C{background:var(--c)}.M{background:var(--m)}.P{background:var(--p)}
+.s.x{background:#e4e7ee;color:var(--full)}.s.x b{font-size:20px;line-height:1.4}
+.s.mine{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.past{background:#f6f7f9;border-color:#e6e9ee;color:var(--mute);min-height:0;flex-direction:row;align-items:center;gap:12px;padding:8px 12px}
+.past .row{display:none}
+.past .n{color:var(--mute);font-size:18px}
+.past p{font-size:13px;font-weight:600;color:var(--mute)}
+.today{border:2.5px solid var(--ink)}
+.next{border-style:dashed;background:transparent;min-height:0;padding:8px 12px}
+.next .n{color:var(--mute);font-size:18px}
+.foot{display:flex;gap:28px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-weight:600;color:var(--mute)}
+.foot b{color:var(--ink)}
+</style></head><body>
+<div class="top"><div class="brand">Seat<span>er</span></div>
+<div class="nav"><b>‹</b>November 2026<b>›</b></div>
+<div class="views"><span>Day</span><span>Week</span><span class="on">Month</span></div>
+<div class="me">Signed in as<b>Maja Horvat</b></div></div>
+<div class="sheet">
+<div class="head"><h1>November 2026</h1>
+<div class="legend"><span class="lg"><i style="background:var(--c)"></i>Contractors</span><span class="lg"><i style="background:var(--m)"></i>Moca</span><span class="lg"><i style="background:var(--p)"></i>Parking</span><span class="lg"><i style="background:#fff;box-shadow:inset 0 0 0 2.5px var(--ink)"></i>You're booked</span><span>Numbers = places left</span></div></div>
+<div class="cal">
+<div class="wd">Mon</div><div class="wd">Tue</div><div class="wd">Wed</div><div class="wd">Thu</div><div class="wd">Fri</div>
+
+<div class="d past"><div class="n">2</div><p>Past</p></div>
+<div class="d past"><div class="n">3</div><p>Past</p></div>
+<div class="d past"><div class="n">4</div><p>Past · you were in Moca</p></div>
+<div class="d past"><div class="n">5</div><p>Past</p></div>
+<div class="d past"><div class="n">6</div><p>Past</p></div>
+
+<div class="d past"><div class="n">9</div><p>Past</p></div>
+<div class="d past"><div class="n">10</div><p>Past · you were in Moca</p></div>
+<div class="d past"><div class="n">11</div><p>Past</p></div>
+<div class="d past"><div class="n">12</div><p>Past</p></div>
+<div class="d past"><div class="n">13</div><p>Past</p></div>
+
+<div class="d past"><div class="n">16</div><p>Past</p></div>
+<div class="d past"><div class="n">17</div><p>Past · you were in Moca</p></div>
+<div class="d past"><div class="n">18</div><p>Past</p></div>
+<div class="d past"><div class="n">19</div><p>Past</p></div>
+<div class="d today"><div class="n">20<small>Today</small></div><div class="row"><div class="s C"><b>2</b><span>left</span></div><div class="s M"><b>5</b><span>left</span></div><div class="s P x"><b>FULL</b></div></div></div>
+
+<div class="d"><div class="n">23</div><div class="row"><div class="s C"><b>3</b><span>left</span></div><div class="s M mine"><b>3</b><span>left</span></div><div class="s P x mine"><b>FULL</b></div></div></div>
+<div class="d"><div class="n">24</div><div class="row"><div class="s C"><b>5</b><span>left</span></div><div class="s M mine"><b>6</b><span>left</span></div><div class="s P"><b>2</b><span>left</span></div></div></div>
+<div class="d"><div class="n">25</div><div class="row"><div class="s C"><b>1</b><span>left</span></div><div class="s M x"><b>FULL</b></div><div class="s P"><b>1</b><span>left</span></div></div></div>
+<div class="d"><div class="n">26</div><div class="row"><div class="s C"><b>7</b><span>left</span></div><div class="s M"><b>9</b><span>left</span></div><div class="s P"><b>3</b><span>left</span></div></div></div>
+<div class="d"><div class="n">27</div><div class="row"><div class="s C"><b>9</b><span>left</span></div><div class="s M"><b>11</b><span>left</span></div><div class="s P"><b>5</b><span>left</span></div></div></div>
+
+<div class="d"><div class="n">30</div><div class="row"><div class="s C"><b>8</b><span>left</span></div><div class="s M"><b>10</b><span>left</span></div><div class="s P"><b>4</b><span>left</span></div></div></div>
+<div class="d next"><div class="n">Dec 1</div></div>
+<div class="d next"><div class="n">2</div></div>
+<div class="d next"><div class="n">3</div></div>
+<div class="d next"><div class="n">4</div></div>
+</div>
+<div class="foot"><span>This month you have <b>3 bookings</b> ahead</span><span>Busiest: <b>Wed 25</b> (Moca full)</span><span style="margin-left:auto">Click any day to open it</span></div>
+</div>
+</body></html>

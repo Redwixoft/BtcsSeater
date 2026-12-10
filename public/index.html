@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seater: office places</title>
+  <meta name="description" content="Reserve a place in the Contractors room, the Moca room or the car park.">
+  <meta name="theme-color" content="#1d2230">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6h24v7a3 3 0 0 0 0 6v7H4v-7a3 3 0 0 0 0-6z' fill='%23f2683a'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/barlow-condensed/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow/barlow-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <!-- Sign-in -->
+  <section class="signin" id="signin" hidden>
+    <form class="signin-ticket" id="signin-form" novalidate>
+      <div class="signin-stub" aria-hidden="true"><span>Seat<em>er</em></span></div>
+      <div class="signin-body">
+        <h1>Who's coming in?</h1>
+        <p>Type your name to reserve places. No password: your name is what colleagues see on the places you take.</p>
+        <label for="signin-name">Your name</label>
+        <input id="signin-name" name="name" autocomplete="name" maxlength="60" required placeholder="e.g. Maja Horvat">
+        <p class="field-error" id="signin-error" role="alert"></p>
+        <button class="btn btn-ink" type="submit">Continue</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <header class="top">
+      <a class="brand" href="#/" aria-label="Seater, go to today">Seat<em>er</em></a>
+      <nav class="period" aria-label="Change period">
+        <button class="icon-btn" id="prev" type="button" aria-label="Previous">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+        </button>
+        <h2 class="period-label" id="period-label" aria-live="polite"></h2>
+        <button class="icon-btn" id="next" type="button" aria-label="Next">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+        </button>
+        <button class="today-btn" id="today-btn" type="button">Today</button>
+      </nav>
+      <div class="views" role="group" aria-label="View">
+        <button type="button" data-view="day">Day</button>
+        <button type="button" data-view="week">Week</button>
+        <button type="button" data-view="month">Month</button>
+      </div>
+      <div class="who">
+        <span class="who-label">Signed in as</span>
+        <button class="who-name" id="who-name" type="button" aria-haspopup="true" aria-expanded="false"></button>
+        <div class="who-menu" id="who-menu" hidden>
+          <p>Not you? Your bookings stay under the name they were made with.</p>
+          <button class="btn btn-outline" id="change-name" type="button">Change name</button>
+        </div>
+      </div>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

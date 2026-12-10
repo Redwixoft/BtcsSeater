@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Seater: Standard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f9fafb;--ink:#111827;--mute:#4b5563;--line:#e5e7eb;--blue:#2563eb;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink);display:grid;grid-template-columns:280px 1fr;font-variant-numeric:tabular-nums}
+nav{background:#fff;border-right:1px solid var(--line);padding:24px 20px}
+.logo{font-weight:700;font-size:20px;margin-bottom:28px}
+.wk{display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:12px;color:var(--mute)}
+.dy{padding:12px 14px;border-radius:8px;margin-bottom:6px;font-weight:500}
+.dy.on{background:#eff6ff;color:var(--blue);font-weight:600}
+.dy small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-top:2px}
+.user{position:absolute;bottom:24px;left:20px;font-size:14px;color:var(--mute)}
+main{padding:32px 40px}
+h1{font-size:28px;font-weight:700}
+.sub{color:var(--mute);margin:4px 0 24px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h2{font-size:18px;font-weight:600}
+.cap{display:flex;justify-content:space-between;margin:14px 0 8px;font-size:14px;color:var(--mute)}
+.cap b{color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+ul{list-style:none;margin:18px 0;font-size:14px}
+li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+li span{color:var(--mute)}
+.btn{display:block;text-align:center;background:var(--blue);color:#fff;padding:10px;border-radius:8px;font-weight:600;font-size:14px}
+.btn.dis{background:var(--line);color:var(--mute)}
+.ghost{display:block;text-align:center;border:1px solid var(--line);padding:9px;border-radius:8px;font-weight:500;font-size:14px;margin-top:8px}
+</style></head><body>
+<nav><div class="logo">Seater</div>
+<div class="wk"><span>‹</span>23 – 27 Nov 2026<span>›</span></div>
+<div class="dy on">Monday 23<small>6 places · parking full</small></div>
+<div class="dy">Tuesday 24<small>11 places · 2 parking</small></div>
+<div class="dy">Wednesday 25<small>1 place · 1 parking</small></div>
+<div class="dy">Thursday 26<small>16 places · 3 parking</small></div>
+<div class="dy">Friday 27<small>20 places · 5 parking</small></div>
+<div class="user">Signed in as Maja Horvat</div></nav>
+<main><h1>Monday, 23 November</h1><p class="sub">You have a place in Moca room and a parking space.</p>
+<div class="cards">
+<div class="card"><h2>Contractors room</h2><div class="cap"><span>6 of 9 booked</span><b>3 left</b></div><div class="bar"><i style="width:66%"></i></div>
+<ul><li>Ana Kovač</li><li>Marko Babić</li><li>Jonas Weber</li><li>Lea Novak</li><li>Guest<span>booked by Lea</span></li><li>Guest<span>booked by Lea</span></li></ul>
+<span class="btn">Reserve a place</span><span class="ghost">Reserve for others</span></div>
+<div class="card"><h2>Moca room</h2><div class="cap"><span>8 of 11 booked</span><b>3 left</b></div><div class="bar"><i style="width:73%"></i></div>
+<ul><li>Maja Horvat<span>you · cancel</span></li><li>Petra Jurić</li><li>Ivan Perić</li><li>Sara Lind</li><li>Tim Roth</li><li>+ 3 more</li></ul>
+<span class="ghost">Reserve for others</span></div>
+<div class="card"><h2>Parking</h2><div class="cap"><span>5 of 5 booked</span><b style="color:var(--red)">Full</b></div><div class="bar"><i style="width:100%;background:var(--red)"></i></div>
+<ul><li>Maja Horvat<span>you · cancel</span></li><li>Marko Babić</li><li>Ivan Perić</li><li>Eva Marić</li><li>Guest<span>booked by Lea</span></li></ul>
+<span class="btn dis">No spaces left</span></div>
+</div></main>
+</body></html>
