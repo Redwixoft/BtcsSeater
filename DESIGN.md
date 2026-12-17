@@ -16,6 +16,7 @@ colors:
   contractors: "#f2683a"
   moca: "#2fb38f"
   parking: "#f2c12e"
+  office: "#f25c72"
   free-notch: "rgba(255,255,255,.78)"
   taken-notch: "rgba(29,34,48,.8)"
 typography:
@@ -192,6 +193,7 @@ A cool ink-and-paper neutral set carrying three saturated ticket colours and one
 
 ### Secondary
 - **Moca Mint** (moca): the Moca room's ticket colour, on taken stubs, week tickets, month mini tickets, swatches and mini-stubs.
+- **Office Red** (office): the Office's ticket colour. The Office (32 places) replaces the Moca and Contractors rooms from 1 Feb 2027; days before that keep the Moca and Contractors colours, so history never changes colour. A rose red, kept clear of Contractors Orange and of Full Brick; ink text on it stays above 4.5:1.
 - **Parking Yellow** (parking): the car park's ticket colour; also the text-selection colour and the focus-ring colour on ink surfaces (top bar, sign-in), and the "Open day" link inside the ink peek.
 
 ### Tertiary
@@ -209,7 +211,9 @@ A cool ink-and-paper neutral set carrying three saturated ticket colours and one
 - **Notch Taken / Notch Free** (taken-notch, free-notch): the capacity pips on week tickets.
 
 ### Named Rules
-**The One Colour Per Space Rule.** Each space owns exactly one ticket colour, used identically on stubs, week tickets, month mini tickets, swatches and mini-stubs. A new space gets a new ticket colour, never a tint of an existing one.
+**The One Colour Per Space Rule.** Each space owns exactly one ticket colour, used identically on stubs, week tickets, month mini tickets, swatches and mini-stubs. A new space gets a new ticket colour, never a tint of an existing one; a retired space keeps its colour on the days it existed.
+
+**The Layout Follows The Day Rule.** Which spaces exist, and their capacities, depend on the day shown (dated layouts in `server/spaces.js`). Every view draws the spaces of each day it shows: until 31 Jan 2027 Moca, Contractors and Parking; from 1 Feb 2027 Office and Parking.
 
 **The Ink On Tickets Rule.** Text on a ticket colour is always ink, never white. The only white-on-orange in the build is the decorative "er" of the sign-in wordmark at 44px.
 
@@ -243,11 +247,11 @@ A cool ink-and-paper neutral set carrying three saturated ticket colours and one
 
 The page is an ink top rail (sticky on desktop, at least 72px) over a centred working area of up to 1520px with a fluid gutter (clamp 16px to 40px). Spacing follows a 4px-based scale (4, 8, 12, 16, 24, 32, 48).
 
-- **Day:** five weekday tabs as folders across the top of a white sheet (tabs rounded only on top, the sheet only at the bottom), then a two-column sheet: ticket strips on the left, a 340px side column ("Your tickets", "Book for others") divided by a hairline. Each strip is a roll whose stubs are 96px maximum each.
+- **Day:** five weekday tabs as folders across the top of a white sheet (tabs rounded only on top, the sheet only at the bottom), then a two-column sheet: ticket strips on the left, a 340px side column ("Your tickets", "Book for others") divided by a hairline. Each strip is a roll whose stubs are 96px maximum each; a roll of more than 12 wraps into equal rows of at most 12 (the 32-place Office is three rows: 11, 11 and 10), each row a roll of its own with rounded ends and punched notches.
 - **Week:** a grid with a 170px row-head column (130px below 1180px) and five day columns; rows are spaces, cells are week tickets. Hovering a cell previews who is in.
 - **Month:** five weekday columns of day cards; past days collapse to a single short line; days from other months are dashed outlines.
 - **Below 1180px:** the top bar wraps, the day sheet stacks, the side column becomes two columns.
-- **Below 820px (phone):** the top rail reorders to brand and name, then the view switch, then a full-width period row, and stops sticking. Day tabs show short labels and stacked counts. Rolls wrap into per-space stub rows (Contractors 3 per row, Moca 4, Parking 4, chosen so no row ends with a lone stub), each row keeping its own rounded ends and punched notches. Week becomes a list of days, each with its three tickets side by side and a caption label above each. Month becomes a list of weekdays with past and other-month days hidden and a note in their place. Peeks are not shown.
+- **Below 820px (phone):** the top rail reorders to brand and name, then the view switch, then a full-width period row, and stops sticking. Day tabs show short labels and stacked counts. Rolls wrap into per-space stub rows of at most 4, balanced so rows are equal (Contractors 3 per row, Moca 4, Parking 4, Office 4 in eight rows), each row keeping its own rounded ends and punched notches. Week becomes a list of days, each with its tickets side by side (three, or two once the Office replaces the rooms) and a caption label above each. Month becomes a list of weekdays with past and other-month days hidden and a note in their place. Peeks are not shown.
 - **Below 560px:** the sign-in stub narrows to 64px.
 
 ## Elevation & Depth
@@ -298,13 +302,16 @@ A 46px bordered group in the input style: 40px minus and plus buttons with strok
 - **Day tabs:** folder tabs in sunk grey with a condensed day name and coloured counts; the selected tab is white and joins the sheet; past days at 70% opacity.
 
 ### Roll Stubs (signature)
-Each space's day is one roll of numbered stubs, one per place (01 to 09, 01 to 11, P1 to P8). Taken stubs are solid ticket colour with the number, the person's name (two lines max) and "by" the booker for guests. Free stubs are white with a hairline inset outline and a grey number; when bookable they are buttons that read "Take" and go ground with an ink outline on hover. Your own stub carries a 3px ink inset ring and a "You" tag after its number.
+Each space's day is one roll of numbered stubs, one per place (01 to 09, 01 to 11, 01 to 32, P1 to P8). Taken stubs are solid ticket colour with the number, the person's name (two lines max) and "by" the booker for guests. Free stubs are white with a hairline inset outline and a grey number; when bookable they are buttons that read "Take" and go ground with an ink outline on hover. Your own stub carries a 3px ink inset ring and a "You" tag after its number.
 
 ### Week Tickets
 One ticket per space per day: ticket colour, 10px radius, side notches, a hero numeral of places left with "left of N", and a perforated row of capacity pips (dark for taken, pale for free). Full tickets go sunk grey with "FULL". A "You" or "+N guests" tag sits in the corner. Hover lifts the ticket and, after 120ms, drops an ink peek listing who is in.
 
 ### Month Mini Tickets
-Three small tickets per day card, one per space: 6px radius, 8px notches, a 28px numeral over "left"; full ones go grey with "FULL"; yours carries a 2.5px ink ring. Today's card has a 2.5px ink border.
+One small ticket per space per day card (three in the old layout, two from 1 Feb 2027), sharing the row equally: 6px radius, 8px notches, a 28px numeral over "left"; full ones go grey with "FULL"; yours carries a 2.5px ink ring. Today's card has a 2.5px ink border.
+
+### Layout Change Note
+A ground-coloured note with a mini-stub in the incoming room's colour, a condensed uppercase date ("From Mon, 1 Feb 2027") and one sentence on what changes. It appears on day, week and month views that show the change week or the week before, until two weeks after the change. When the change day is not on screen it carries an outline "See 1 Feb" button that opens that day.
 
 ### Your Tickets
 List rows in ground with a 22 by 28px mini-stub (ticket colour, 8px ground notches), the space name and a muted detail line, and the isolated Cancel button.

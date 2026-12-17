@@ -2,9 +2,13 @@
 
 Reserve a place in the office, one weekday at a time.
 
-- **Moca room**: 11 places
-- **Contractors room**: 9 places
-- **Parking**: 8 spaces
+- Until 31 January 2027: **Moca room** 11 places, **Contractors room** 9 places, **Parking** 8 spaces
+- From 1 February 2027: one **Office** with 32 places, **Parking** 8 spaces
+
+Which spaces exist on which day is set in `server/spaces.js` (`LAYOUTS`). To change the Office's size
+from some date on, add a new layout with that `from` date; earlier days keep their old numbers.
+At start-up, bookings already made in a room for days after it was retired move to the room that
+replaces it (`replaces`), and the log says how many moved.
 
 Sign in by typing your name (no password). Take a place for yourself, or book extra places for
 visitors (names optional). You can only cancel bookings made under your own name. Day, week and month
@@ -53,7 +57,7 @@ Checks built in:
 ## Rules
 
 - Monday to Friday only; no past days; at most a year ahead.
-- One place per person per day across the two rooms; parking is separate.
+- One place per person per day across the rooms; parking is separate.
 - Capacity is enforced on the server inside a transaction, so two people can't take the last place at once.
 - Names are matched case-insensitively. Anyone who types the same name is treated as the same person.
 

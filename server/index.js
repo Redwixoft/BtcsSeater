@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SPACES, SPACE_BY_ID } from './spaces.js';
+import { SPACE_INFO, RESOLVED_LAYOUTS, spacesOn, spaceOn } from './spaces.js';
 import { parseIso, todayIso, isWeekday, daysBetween } from './dates.js';
 import { createMemoryStore, createPgStore, BookingError } from './store.js';
 
@@ -55,7 +55,8 @@ app.get('/healthz', async (_req, res) => {
 });
 
 app.get('/api/config', (_req, res) => {
-  res.json({ spaces: SPACES, today: todayIso(), storage: store.kind });
+  const today = todayIso();
+  res.json({ spaces: spacesOn(today), layouts: RESOLVED_LAYOUTS, today, storage: store.kind });
 });
 
 app.get('/api/reservations', async (req, res, next) => {
@@ -80,10 +81,14 @@ app.post('/api/reservations', async (req, res, next) => {
 
     if (!bookedBy) throw bad('Enter your name first.');
     if (bookedBy.length > NAME_MAX) throw bad(`Names can be at most ${NAME_MAX} characters.`);
-    const info = SPACE_BY_ID[space];
-    if (!info) throw bad('Unknown space.');
+    if (!SPACE_INFO[space]) throw bad('Unknown space.');
     const date = parseIso(day);
     if (!date) throw bad('Invalid day.');
+    const info = spaceOn(day, space);
+    if (!info) {
+      const now = spacesOn(day).filter((s) => s.room).map((s) => s.name).join(' or ');
+      throw bad(`${SPACE_INFO[space].name} is not in use on that day. Book ${now || 'another space'} instead.`);
+    }
     if (!isWeekday(date)) throw bad('Bookings are only possible Monday to Friday.');
     const today = parseIso(todayIso());
     if (date < today) throw bad('That day has already passed.');

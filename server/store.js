@@ -1,5 +1,5 @@
 import pg from 'pg';
-import { SPACE_BY_ID, ROOM_IDS } from './spaces.js';
+import { SPACE_INFO, ALL_SPACE_IDS, spaceOn, replacements } from './spaces.js';
 import { formatDay } from './dates.js';
 
 export class BookingError extends Error {
@@ -14,7 +14,8 @@ const sameName = (a, b) => a.toLocaleLowerCase() === b.toLocaleLowerCase();
 // Shared rules, run inside whatever lock the store provides.
 // `existing` holds every reservation on that day.
 function checkBooking(existing, { day, space, bookedBy, self, guests }) {
-  const info = SPACE_BY_ID[space];
+  const info = spaceOn(day, space);
+  if (!info) throw new BookingError(400, `${SPACE_INFO[space]?.name || 'That space'} is not in use on ${formatDay(day)}.`);
   const wanted = (self ? 1 : 0) + guests.length;
   const taken = existing.filter((r) => r.space === space).length;
   const left = info.capacity - taken;
@@ -24,12 +25,12 @@ function checkBooking(existing, { day, space, bookedBy, self, guests }) {
     if (mine.some((r) => r.space === space)) {
       throw new BookingError(409, `You already have a ${info.unit} in ${info.name} on ${formatDay(day)}.`);
     }
-    if (ROOM_IDS.includes(space)) {
-      const other = mine.find((r) => ROOM_IDS.includes(r.space));
+    if (info.room) {
+      const other = mine.find((r) => SPACE_INFO[r.space]?.room);
       if (other) {
         throw new BookingError(
           409,
-          `You already have a place in ${SPACE_BY_ID[other.space].name} on ${formatDay(day)}. Cancel it first to switch rooms.`,
+          `You already have a place in ${SPACE_INFO[other.space].name} on ${formatDay(day)}. Cancel it first to switch rooms.`,
         );
       }
     }
@@ -140,7 +141,7 @@ export function createPgStore(connectionString) {
         CREATE TABLE IF NOT EXISTS reservations (
           id          BIGSERIAL PRIMARY KEY,
           day         DATE NOT NULL,
-          space       TEXT NOT NULL CHECK (space IN ('contractors', 'moca', 'parking')),
+          space       TEXT NOT NULL,
           booked_by   TEXT NOT NULL,
           guest_name  TEXT,
           is_guest    BOOLEAN NOT NULL DEFAULT FALSE,
@@ -148,6 +149,21 @@ export function createPgStore(connectionString) {
         );
         CREATE INDEX IF NOT EXISTS reservations_day_idx ON reservations (day);
       `);
+      // Allow every known space (older databases only allowed contractors, moca and parking).
+      const allowed = ALL_SPACE_IDS.map((id) => `'${id}'`).join(', ');
+      await pool.query(`
+        ALTER TABLE reservations DROP CONSTRAINT IF EXISTS reservations_space_check;
+        ALTER TABLE reservations ADD CONSTRAINT reservations_space_check CHECK (space IN (${allowed}));
+      `);
+      // Bookings already made for a day on which their room is retired move to the room replacing it.
+      for (const m of replacements()) {
+        const { rowCount } = await pool.query(
+          `UPDATE reservations SET space = $1
+           WHERE space = $2 AND day >= $3::date AND ($4::date IS NULL OR day < $4::date)`,
+          [m.newId, m.oldId, m.from, m.until],
+        );
+        if (rowCount) console.log(`Moved ${rowCount} booking(s) from ${m.oldId} to ${m.newId} (days from ${m.from}).`);
+      }
     },
     async list(from, to) {
       const { rows } = await pool.query(

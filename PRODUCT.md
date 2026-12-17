@@ -21,14 +21,13 @@ A simple shared calendar for reserving office places day by day. Each weekday sh
 
 ## Positioning
 
-Built for exactly this office: two named rooms and a small car park, with interchangeable spots. No floor plans, no desk numbers, no accounts.
+Built for exactly this office: two named rooms (one shared Office from 1 Feb 2027) and a small car park, with interchangeable spots. No floor plans, no desk numbers, no accounts.
 
 ## Operating Context
 
-- Spaces (fixed capacities):
-  - **Contractors room**: 9 places
-  - **Moca room**: 11 places
-  - **Parking**: 8 spaces
+- Spaces (capacities depend on the date; dated layouts in `server/spaces.js`):
+  - Until 31 Jan 2027: **Contractors room** 9 places, **Moca room** 11 places, **Parking** 8 spaces.
+  - From 1 Feb 2027: one **Office** with 32 places (number may change later), **Parking** 8 spaces. Moca and Contractors no longer exist from that day; bookings already made in them for those days move to the Office.
 - Places are interchangeable spots; you claim *a* place, not a specific desk or bay.
 - Bookable days: Monday to Friday only.
 - "Log in" is lightweight: the user types their name; no password. Their name is shown on the places they reserve.

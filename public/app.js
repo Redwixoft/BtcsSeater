@@ -36,7 +36,8 @@ const shortDay = (d) => `${fmt(d, { weekday: 'short' })} ${d.getDate()}`;
 
 /* ---------- State ---------- */
 const state = {
-  spaces: [],
+  layouts: [], // [{ from: 'YYYY-MM-DD' | null, spaces: [...] }], oldest first
+  spaceInfo: {}, // every space ever used, by id (for names of past bookings)
   today: iso(new Date()),
   name: store.get(NAME_KEY) || '',
   view: 'day',
@@ -52,7 +53,15 @@ const state = {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const same = (a, b) => a.toLocaleLowerCase() === b.toLocaleLowerCase();
 const isMine = (r) => same(r.bookedBy, state.name);
-const spaceById = (id) => state.spaces.find((s) => s.id === id);
+const spaceById = (id) => state.spaceInfo[id];
+// The office layout in force on a day: which spaces exist and their capacities.
+function layoutOn(dayIso) {
+  let found = state.layouts[0];
+  for (const l of state.layouts) if (!l.from || l.from <= dayIso) found = l;
+  return found;
+}
+const spacesOn = (dayIso) => layoutOn(dayIso).spaces;
+const isRoom = (s) => s.room;
 const todayDate = () => parse(state.today);
 const isPast = (d) => iso(d) < state.today;
 
@@ -149,7 +158,7 @@ async function route() {
 /* ---------- Derived data ---------- */
 function dayRows(dayIso) { return state.rows.filter((r) => r.day === dayIso); }
 function spaceRows(dayIso, spaceId) { return dayRows(dayIso).filter((r) => r.space === spaceId).sort((a, b) => a.id - b.id); }
-function leftIn(dayIso, space) { return space.capacity - spaceRows(dayIso, space.id).length; }
+function leftIn(dayIso, space) { return Math.max(0, space.capacity - spaceRows(dayIso, space.id).length); }
 function selfIn(dayIso) { return dayRows(dayIso).filter((r) => !r.isGuest && isMine(r)); }
 
 /* ---------- Render: chrome ---------- */
@@ -189,21 +198,67 @@ function render() {
   state.fresh.clear();
 }
 
+/* ---------- Layout change note ---------- */
+const nameList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const countOf = (s) => `${s.capacity} ${s.capacity === 1 ? s.unit : `${s.unit}s`}`;
+
+// Shown when the period on screen includes, or is the week before, a day the layout changes.
+function changeNoticeHtml(from, to) {
+  const lo = iso(from);
+  const hi = iso(to);
+  for (let i = 1; i < state.layouts.length; i++) {
+    const next = state.layouts[i];
+    const start = parse(next.from);
+    if (next.from > hi && iso(addDays(start, -7)) > hi) continue; // not yet near
+    if (next.from < lo && iso(addDays(start, 7)) <= lo) continue; // long past
+    if (iso(addDays(start, 14)) < state.today) continue; // old news
+    const prev = state.layouts[i - 1].spaces;
+    const removed = prev.filter((s) => isRoom(s) && !next.spaces.some((n) => n.id === s.id));
+    const added = next.spaces.filter((s) => isRoom(s) && !prev.some((p) => p.id === s.id));
+    const parts = [];
+    if (removed.length && added.length === 1) {
+      parts.push(`${nameList(removed.map((s) => s.short))} become one ${added[0].name} with ${countOf(added[0])}.`);
+    } else {
+      added.forEach((s) => parts.push(`New: ${s.name} with ${countOf(s)}.`));
+      removed.forEach((s) => parts.push(`${s.name} closes.`));
+    }
+    next.spaces.filter((s) => prev.some((p) => p.id === s.id)).forEach((s) => {
+      const old = prev.find((p) => p.id === s.id);
+      parts.push(old.capacity === s.capacity ? `${s.name} stays at ${countOf(s)}.` : `${s.name} goes from ${old.capacity} to ${countOf(s)}.`);
+    });
+    const inView = next.from >= lo && next.from <= hi;
+    const when = fmt(start, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    const sw = added[0] || next.spaces.find(isRoom) || next.spaces[0];
+    return `<div class="change" role="note"><span class="mini-stub sw-${sw.id}" aria-hidden="true"></span>
+      <p><b>${next.from < state.today ? 'Since' : 'From'} ${esc(when)}</b> ${esc(parts.join(' '))}</p>
+      ${inView ? '' : `<button type="button" class="change-go" data-act="day" data-day="${next.from}" data-key="change-${next.from}">See ${esc(fmt(start, { day: 'numeric', month: 'short' }))}</button>`}</div>`;
+  }
+  return '';
+}
+
 /* ---------- Render: day ---------- */
 function countsHtml(dayIso) {
-  return state.spaces.map((s) => {
+  return spacesOn(dayIso).map((s) => {
     const left = leftIn(dayIso, s);
     return `<span class="${left === 0 ? 'is-full' : ''}"><i class="swatch sw-${s.id}"></i>${left === 0 ? 'Full' : left}<span class="sr-only"> ${s.short} ${left === 0 ? '' : 'left'}</span></span>`;
   }).join('');
 }
 
-// Stubs per row on phones, chosen so no row ends with a lone stub (9 = 3x3, 11 = 4+4+3, 8 = 4x2).
-const PHONE_COLS = { moca: 4, contractors: 3, parking: 4 };
-function rowCls(i, s) {
-  const c = PHONE_COLS[s.id] || 4;
-  let cls = "";
-  if (i % c === 0) cls += " rs";
-  if (i % c === c - 1 || i === s.capacity - 1) cls += " re";
+// A roll wraps into rows of equal length: at most 12 stubs per row on wide screens
+// (32 = 11+11+10) and 4 on phones (9 = 3x3, 11 = 4+4+3, 8 = 4x2, 32 = 8x4).
+const ROW_MAX = { w: 12, p: 4 };
+function rollCols(n, max) {
+  const rows = Math.ceil(n / max);
+  return Math.ceil(n / rows);
+}
+// Classes marking the start (ws/ps) and end (we/pe) of each row, for wide and phone layouts.
+function rowCls(i, total) {
+  let cls = '';
+  for (const k of ['w', 'p']) {
+    const c = rollCols(total, ROW_MAX[k]);
+    if (i % c === 0) cls += ` ${k}s`;
+    if (i % c === c - 1 || i === total - 1) cls += ` ${k}e`;
+  }
   return cls;
 }
 
@@ -223,13 +278,15 @@ function renderDay() {
   }).join('');
 
   const mySelf = selfIn(dayIso);
-  const myRoom = mySelf.find((r) => r.space !== 'parking');
+  const myRoom = mySelf.find((r) => spaceById(r.space)?.room);
+  const spaces = spacesOn(dayIso);
 
-  const strips = state.spaces.map((s) => {
+  const strips = spaces.map((s) => {
     const rows = spaceRows(dayIso, s.id);
-    const left = s.capacity - rows.length;
+    const left = Math.max(0, s.capacity - rows.length);
+    const total = rows.length + left;
     const hasHere = mySelf.some((r) => r.space === s.id);
-    const blockedByRoom = s.id !== 'parking' && myRoom && myRoom.space !== s.id;
+    const blockedByRoom = isRoom(s) && myRoom && myRoom.space !== s.id;
     const canTake = !past && left > 0 && !hasHere && !blockedByRoom;
     const prefix = s.id === 'parking' ? 'P' : '';
     const num = (i) => (prefix ? `${prefix}${i + 1}` : pad(i + 1));
@@ -244,14 +301,14 @@ function renderDay() {
       const mine = isMine(r) && !r.isGuest;
       const name = r.isGuest ? (r.guestName || 'Guest') : r.bookedBy;
       const by = r.isGuest ? `<span class="stub-by" title="Booked by ${esc(r.bookedBy)}">by ${esc(r.bookedBy.split(' ')[0])}</span>` : '';
-      return `<div class="stub taken${rowCls(i, s)}${mine ? ' mine' : ''}${state.fresh.has(r.id) ? ' fresh' : ''}" title="${esc(name)}${r.isGuest ? ` (booked by ${esc(r.bookedBy)})` : ''}">
+      return `<div class="stub taken${rowCls(i, total)}${mine ? ' mine' : ''}${state.fresh.has(r.id) ? ' fresh' : ''}" title="${esc(name)}${r.isGuest ? ` (booked by ${esc(r.bookedBy)})` : ''}">
         <span class="stub-n">${num(i)}</span><span><span class="stub-name">${esc(name)}</span>${by}</span></div>`;
     }).join('');
     const free = Array.from({ length: left }, (_, j) => {
       const n = num(rows.length + j);
       return canTake
-        ? `<button type="button" class="stub free${rowCls(rows.length + j, s)}" data-act="take" data-space="${s.id}" data-key="free-${s.id}-${j}" aria-label="Take ${s.unit} ${n} in ${esc(s.name)}"><span class="stub-n">${n}</span><span class="take">Take</span></button>`
-        : `<div class="stub free${rowCls(rows.length + j, s)}" aria-label="Free ${s.unit} ${n}"><span class="stub-n">${n}</span></div>`;
+        ? `<button type="button" class="stub free${rowCls(rows.length + j, total)}" data-act="take" data-space="${s.id}" data-key="free-${s.id}-${j}" aria-label="Take ${s.unit} ${n} in ${esc(s.name)}"><span class="stub-n">${n}</span><span class="take">Take</span></button>`
+        : `<div class="stub free${rowCls(rows.length + j, total)}" aria-label="Free ${s.unit} ${n}"><span class="stub-n">${n}</span></div>`;
     }).join('');
 
     const leftTxt = left === 0
@@ -259,7 +316,7 @@ function renderDay() {
       : `<span class="strip-left"><b>${left}</b> of ${s.capacity} left</span>`;
     return `<section class="strip s-${s.id}" aria-labelledby="h-${s.id}">
       <div class="strip-head"><h2 id="h-${s.id}"><i class="swatch sw-${s.id}"></i>${esc(s.short)}</h2>${leftTxt}${action}</div>
-      <div class="roll" style="--n:${s.capacity};--mc:${PHONE_COLS[s.id] || 4}">${taken}${free}</div></section>`;
+      <div class="roll" style="--cw:${rollCols(total, ROW_MAX.w)};--cp:${rollCols(total, ROW_MAX.p)}">${taken}${free}</div></section>`;
   }).join('');
 
   // Your bookings for this day (own places and guests you booked).
@@ -271,11 +328,11 @@ function renderDay() {
       return `<li><span class="mini-stub sw-${s.id}" aria-hidden="true"></span><span class="what">${esc(s.name)}<small>${what}</small></span>
         ${past ? '' : `<button type="button" class="cancel" data-act="cancel" data-id="${r.id}" data-key="cancel-${r.id}" aria-label="Cancel ${esc(s.name)}, ${r.isGuest ? 'guest ' + esc(r.guestName || '') : 'your ' + s.unit}">Cancel</button>`}</li>`;
     }).join('')}</ul>`
-    : `<p class="empty">${past ? 'You had no bookings this day.' : 'No bookings yet. Take a place in a room, a parking space, or both.'}</p>`;
+    : `<p class="empty">${past ? 'You had no bookings this day.' : `No bookings yet. Take ${spaces.filter(isRoom).length > 1 ? 'a place in a room' : `a place in the ${esc(spaces.find(isRoom)?.name || 'office')}`}, a parking space, or both.`}</p>`;
 
   return `<div class="daytabs" role="group" aria-label="Days of this week">${tabs}</div>
     <div class="sheet day-sheet">
-      <div>${past ? '<p class="notice">This day has passed. Bookings are shown for reference.</p>' : ''}${strips}</div>
+      <div>${past ? '<p class="notice">This day has passed. Bookings are shown for reference.</p>' : ''}${changeNoticeHtml(mon, addDays(mon, 4))}${strips}</div>
       <aside class="side" aria-label="Your bookings">
         <div><h3>Your bookings · ${shortDay(d)}</h3>${mineHtml}</div>
         ${past ? '' : guestFormHtml(dayIso)}
@@ -285,18 +342,20 @@ function renderDay() {
 
 function guestFormHtml(dayIso) {
   const g = state.guest;
-  const lefts = Object.fromEntries(state.spaces.map((s) => [s.id, leftIn(dayIso, s)]));
+  const spaces = spacesOn(dayIso);
+  const lefts = Object.fromEntries(spaces.map((s) => [s.id, leftIn(dayIso, s)]));
+  if (!(g.space in lefts)) g.space = spaces[0].id;
   if (lefts[g.space] === 0) {
-    const open = state.spaces.find((s) => lefts[s.id] > 0);
+    const open = spaces.find((s) => lefts[s.id] > 0);
     if (open) g.space = open.id;
   }
   const max = lefts[g.space];
   g.qty = Math.max(1, Math.min(g.qty, Math.max(max, 1)));
   while (g.names.length < g.qty) g.names.push('');
   g.names.length = g.qty;
-  const s = spaceById(g.space);
+  const s = spaces.find((sp) => sp.id === g.space);
   const none = max === 0;
-  const opts = state.spaces.map((sp) => `<option value="${sp.id}" ${sp.id === g.space ? 'selected' : ''} ${lefts[sp.id] === 0 ? 'disabled' : ''}>${esc(sp.short)} · ${lefts[sp.id] === 0 ? 'full' : `${lefts[sp.id]} left`}</option>`).join('');
+  const opts = spaces.map((sp) => `<option value="${sp.id}" ${sp.id === g.space ? 'selected' : ''} ${lefts[sp.id] === 0 ? 'disabled' : ''}>${esc(sp.short)} · ${lefts[sp.id] === 0 ? 'full' : `${lefts[sp.id]} left`}</option>`).join('');
   const names = g.names.map((n, i) => `<input class="input" data-act="gname" data-i="${i}" data-key="gname-${i}" maxlength="60" value="${esc(n)}" placeholder="Guest ${i + 1} name (optional)" aria-label="Guest ${i + 1} name, optional">`).join('');
   const plural = g.qty === 1 ? s.unit : `${s.unit}s`;
   return `<form class="guests" data-act="guests" novalidate>
@@ -318,12 +377,14 @@ function guestFormHtml(dayIso) {
 
 /* ---------- Render: week ---------- */
 function notchHtml(capacity, taken) {
-  return `<span class="notch" aria-hidden="true">${Array.from({ length: capacity }, (_, i) => `<i${i < taken ? '' : ' class="e"'}></i>`).join('')}</span>`;
+  return `<span class="notch" style="--pc:${rollCols(capacity, ROW_MAX.w)}" aria-hidden="true">${Array.from({ length: capacity }, (_, i) => `<i${i < taken ? '' : ' class="e"'}></i>`).join('')}</span>`;
 }
 
 function daySummary(dayIso) {
-  const rooms = state.spaces.filter((s) => s.id !== 'parking').reduce((n, s) => n + leftIn(dayIso, s), 0);
-  const park = leftIn(dayIso, spaceById('parking'));
+  const spaces = spacesOn(dayIso);
+  const rooms = spaces.filter(isRoom).reduce((n, s) => n + leftIn(dayIso, s), 0);
+  const parking = spaces.find((s) => s.id === 'parking');
+  const park = parking ? leftIn(dayIso, parking) : 0;
   return `${rooms} ${rooms === 1 ? 'place' : 'places'} · ${park === 0 ? 'parking full' : `${park} parking`}`;
 }
 
@@ -332,19 +393,29 @@ function renderWeek() {
   const head = `<div class="sheet-head"><h1>Week ${isoWeek(mon)}</h1><p>Places left each day. Open a day to book or see who is in.</p>
     <div class="legend"><span><i class="swatch" style="background:var(--taken-notch)"></i>Taken</span><span><i class="swatch" style="background:#fff;box-shadow:inset 0 0 0 1.5px var(--line-strong)"></i>Free</span><span><span class="you-tag">You</span>Your booking</span></div></div>`;
 
+  // Rows are every space in use on any day of this week (a layout can change mid-week).
+  const days = [0, 1, 2, 3, 4].map((i) => iso(addDays(mon, i)));
+  const rowsOf = [];
+  days.forEach((di) => spacesOn(di).forEach((s) => { if (!rowsOf.some((x) => x.id === s.id)) rowsOf.push(s); }));
   let cells = `<div class="wk-corner" style="grid-row:1;grid-column:1"></div>`;
-  state.spaces.forEach((s, r) => {
-    cells += `<div class="wk-rh" style="grid-row:${r + 2};grid-column:1"><h3><i class="swatch sw-${s.id}"></i>${esc(s.short)}</h3><p>${s.capacity} ${s.unit}s</p></div>`;
+  rowsOf.forEach((s, r) => {
+    const caps = [...new Set(days.map((di) => spacesOn(di).find((x) => x.id === s.id)?.capacity).filter(Boolean))];
+    cells += `<div class="wk-rh" style="grid-row:${r + 2};grid-column:1"><h3><i class="swatch sw-${s.id}"></i>${esc(s.short)}</h3><p>${caps.join(' / ')} ${s.unit}s</p></div>`;
   });
   for (let i = 0; i < 5; i++) {
     const d = addDays(mon, i);
     const di = iso(d);
     const past = isPast(d);
-    let day = `<div class="wk-day"><button type="button" class="wk-dh${past ? ' past' : ''}" data-act="day" data-day="${di}" data-key="wdh-${di}" style="grid-row:1;grid-column:${i + 2}">
+    let day = `<div class="wk-day" style="--k:${spacesOn(di).length}"><button type="button" class="wk-dh${past ? ' past' : ''}" data-act="day" data-day="${di}" data-key="wdh-${di}" style="grid-row:1;grid-column:${i + 2}">
       <h2>${shortDay(d)}${di === state.today ? ' <span class="you-tag">Today</span>' : ''}</h2><p>${daySummary(di)}</p></button>`;
-    state.spaces.forEach((s, r) => {
+    rowsOf.forEach((row, r) => {
+      const s = spacesOn(di).find((x) => x.id === row.id);
+      if (!s) {
+        day += `<div class="wk-cell wk-none" style="grid-row:${r + 2};grid-column:${i + 2}" aria-hidden="true"><span>Not in use</span></div>`;
+        return;
+      }
       const rows = spaceRows(di, s.id);
-      const left = s.capacity - rows.length;
+      const left = Math.max(0, s.capacity - rows.length);
       const mine = rows.some((x) => isMine(x) && !x.isGuest);
       const guestsOfMine = rows.filter((x) => isMine(x) && x.isGuest).length;
       const peek = rows.length
@@ -363,7 +434,7 @@ function renderWeek() {
     });
     cells += `${day}</div>`;
   }
-  return `<div class="sheet">${head}<div class="week-grid">${cells}</div></div>`;
+  return `<div class="sheet">${head}${changeNoticeHtml(mon, addDays(mon, 4))}<div class="week-grid">${cells}</div></div>`;
 }
 
 /* ---------- Render: month ---------- */
@@ -374,6 +445,7 @@ function renderMonth() {
   let cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((w) => `<div class="cal-wd" aria-hidden="true">${w}</div>`).join('');
   let ahead = 0;
   let busiest = null;
+  const seen = []; // spaces in use on this month's days, for the legend
 
   for (let w = mondayOf(from); w <= to; w = addDays(w, 7)) {
     for (let i = 0; i < 5; i++) {
@@ -387,33 +459,43 @@ function renderMonth() {
       }
       const mineSelf = selfIn(di);
       if (isPast(day)) {
-        const where = mineSelf.filter((r) => r.space !== 'parking').map((r) => spaceById(r.space).short)[0];
+        const where = mineSelf.filter((r) => spaceById(r.space)?.room).map((r) => spaceById(r.space).short)[0];
         cells += `<button type="button" class="md past" data-act="day" data-day="${di}" data-key="md-${di}" aria-label="${label}, past"><span class="md-n">${day.getDate()}</span><p>Past${where ? ` · you were in ${esc(where)}` : ''}</p></button>`;
         continue;
       }
       ahead += dayRows(di).filter(isMine).length;
-      const minis = state.spaces.map((s) => {
+      const spaces = spacesOn(di);
+      spaces.forEach((s) => { if (!seen.some((x) => x.id === s.id)) seen.push(s); });
+      const minis = spaces.map((s) => {
         const left = leftIn(di, s);
         const mine = mineSelf.some((r) => r.space === s.id);
         return `<span class="mt mt-${s.id}${left === 0 ? ' is-full' : ''}${mine ? ' mine' : ''}">${left === 0 ? '<b>FULL</b>' : `<b>${left}</b><span>left</span>`}</span>`;
       }).join('');
-      const roomsLeft = state.spaces.filter((s) => s.id !== 'parking').reduce((n, s) => n + leftIn(di, s), 0);
-      if (!busiest || roomsLeft < busiest.left) busiest = { day, left: roomsLeft };
-      const sr = state.spaces.map((s) => { const l = leftIn(di, s); return `${s.short} ${l === 0 ? 'full' : `${l} left`}`; }).join(', ');
+      const rooms = spaces.filter(isRoom);
+      const roomsLeft = rooms.reduce((n, s) => n + leftIn(di, s), 0);
+      const roomsCap = rooms.reduce((n, s) => n + s.capacity, 0);
+      if (!busiest || roomsLeft < busiest.left) busiest = { day, left: roomsLeft, cap: roomsCap, rooms };
+      const sr = spaces.map((s) => { const l = leftIn(di, s); return `${s.short} ${l === 0 ? 'full' : `${l} left`}`; }).join(', ');
       const isToday = di === state.today;
       cells += `<button type="button" class="md${isToday ? ' today' : ''}" data-act="day" data-day="${di}" data-key="md-${di}" aria-label="${label}: ${sr}${mineSelf.length ? '. You are booked' : ''}">
-        <span class="md-n"><span><span class="md-wd">${fmt(day, { weekday: 'short' })} </span>${day.getDate()}</span>${isToday ? '<span class="you-tag">Today</span>' : ''}</span><span class="md-row" aria-hidden="true">${minis}</span></button>`;
+        <span class="md-n"><span><span class="md-wd">${fmt(day, { weekday: 'short' })} </span>${day.getDate()}</span>${isToday ? '<span class="you-tag">Today</span>' : ''}</span><span class="md-row" style="--k:${spaces.length}" aria-hidden="true">${minis}</span></button>`;
     }
   }
 
   const foot = [];
   if (ahead) foot.push(`<span>You have <b>${ahead} ${ahead === 1 ? 'booking' : 'bookings'}</b> ahead this month</span>`);
-  if (busiest && busiest.left < 20) foot.push(`<span>Busiest: <b>${shortDay(busiest.day)}</b> (${busiest.left === 0 ? 'both rooms full' : `${busiest.left} room ${busiest.left === 1 ? 'place' : 'places'} left`})</span>`);
+  if (busiest && busiest.left < busiest.cap) {
+    const one = busiest.rooms.length === 1;
+    const fullTxt = one ? `${esc(busiest.rooms[0].name)} full` : busiest.rooms.length === 2 ? 'both rooms full' : 'all rooms full';
+    const leftTxt = `${busiest.left} ${one ? '' : 'room '}${busiest.left === 1 ? 'place' : 'places'} left`;
+    foot.push(`<span>Busiest: <b>${shortDay(busiest.day)}</b> (${busiest.left === 0 ? fullTxt : leftTxt})</span>`);
+  }
   foot.push('<span class="end">Open any day to book</span>');
 
   return `<div class="sheet"><div class="sheet-head"><h1>${fmt(d, { month: 'long', year: 'numeric' })}</h1>
-    <div class="legend"><span><i class="swatch sw-moca"></i>Moca</span><span><i class="swatch sw-contractors"></i>Contractors</span><span><i class="swatch sw-parking"></i>Parking</span>
+    <div class="legend">${seen.map((s) => `<span><i class="swatch sw-${s.id}"></i>${esc(s.short)}</span>`).join('')}
     <span><i class="swatch" style="box-shadow:inset 0 0 0 2.5px var(--ink)"></i>You're booked</span><span>Numbers are places left</span></div></div>
+    ${changeNoticeHtml(from, to)}
     ${iso(new Date(d.getFullYear(), d.getMonth(), 1)) < state.today ? '<p class="past-note">Earlier days this month have passed.</p>' : ''}
     <div class="cal">${cells}</div><div class="cal-foot">${foot.join('')}</div></div>`;
 }
@@ -570,7 +652,9 @@ document.addEventListener('visibilitychange', refresh);
 async function boot() {
   try {
     const cfg = await api('/api/config');
-    state.spaces = cfg.spaces;
+    state.layouts = cfg.layouts;
+    state.spaceInfo = {};
+    cfg.layouts.forEach((l) => l.spaces.forEach((s) => { state.spaceInfo[s.id] = state.spaceInfo[s.id] || s; }));
     state.today = cfg.today;
   } catch (err) {
     document.body.innerHTML = `<p class="notice" style="margin:24px">${esc(err.message)}</p>`;

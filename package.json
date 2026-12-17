@@ -2,7 +2,7 @@
   "name": "seater",
   "version": "1.0.0",
   "private": true,
-  "description": "Office place reservations: Contractors room, Moca room and parking.",
+  "description": "Office place reservations: rooms and parking, by date.",
   "type": "module",
   "main": "server/index.js",
   "scripts": {
